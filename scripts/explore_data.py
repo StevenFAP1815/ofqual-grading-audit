@@ -23,6 +23,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from ofqual_audit.data import PASSING_GRADE, PROJECT_ROOT, load_students  # noqa: E402
+from ofqual_audit.simulation import add_parent_education  # noqa: E402
 
 FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
 
@@ -40,18 +41,6 @@ GROUP_TITLES = {
     "sex": "Sexo",
     "parent_education": "Educación de los padres",
 }
-
-
-def add_parent_education(students: pd.DataFrame) -> pd.DataFrame:
-    """Añade una columna con el nivel educativo más alto de los padres (bajo/alto).
-
-    Medu y Fedu van de 0 (ninguna) a 4 (superior); 3 = secundaria completa.
-    Usamos el máximo de ambos como aproximación del nivel socioeconómico.
-    """
-    students = students.copy()
-    highest = students[["Medu", "Fedu"]].max(axis=1)
-    students["parent_education"] = highest.map(lambda level: "high" if level >= 3 else "low")
-    return students
 
 
 def summarize_groups(students: pd.DataFrame) -> pd.DataFrame:

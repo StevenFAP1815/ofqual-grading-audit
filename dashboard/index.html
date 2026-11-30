@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría ética: algoritmo de notas tipo Ofqual</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">Auditoría ética de un sistema de IA · Simulación</p>
+    <h1>¿Puede un algoritmo decidir tu nota?</h1>
+    <p class="lede">
+      En 2020 no hubo exámenes en Inglaterra y un algoritmo de Ofqual asignó las notas.
+      Aquí lo simulamos con notas reales de dos colegios de Portugal para ver
+      <strong>a quién perjudica</strong> y <strong>qué medidas reducen el daño</strong>.
+    </p>
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab is-active" data-tab="classroom" aria-selected="true">1 · Una clase paso a paso</button>
+      <button role="tab" class="tab" data-tab="explorer" aria-selected="false">2 · Explorador de escenarios</button>
+      <button role="tab" class="tab" data-tab="takeaways" aria-selected="false">3 · Conclusiones</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ============ 1. Una clase paso a paso ============ -->
+  <section id="tab-classroom" class="panel" role="tabpanel">
+    <div class="toolbar">
+      <div class="control">
+        <span class="control-label">Colegio</span>
+        <div class="segmented" id="school-select">
+          <button data-value="GP" class="is-active">Gabriel Pereira (GP)</button>
+          <button data-value="MS">Mousinho da Silveira (MS)</button>
+        </div>
+      </div>
+      <div class="stepper">
+        <button id="step-prev" class="btn" aria-label="Paso anterior">←</button>
+        <span id="step-indicator" class="step-indicator"></span>
+        <button id="step-next" class="btn btn-primary" aria-label="Paso siguiente">Siguiente →</button>
+      </div>
+    </div>
+
+    <div class="classroom-layout">
+      <div class="card chart-card">
+        <svg id="classroom-svg" viewBox="0 0 900 460" role="img" aria-labelledby="classroom-title"></svg>
+        <div class="legend" id="classroom-legend"></div>
+      </div>
+      <aside class="card step-card">
+        <p class="step-number" id="step-number"></p>
+        <h2 id="step-title"></h2>
+        <p id="step-text"></p>
+        <div class="counters" id="counters"></div>
+      </aside>
+    </div>
+    <p class="note" id="classroom-note"></p>
+  </section>
+
+  <!-- ============ 2. Explorador de escenarios ============ -->
+  <section id="tab-explorer" class="panel" role="tabpanel" hidden>
+    <div class="explorer-layout">
+      <aside class="card controls-card">
+        <h2>Supuestos</h2>
+        <div class="control">
+          <span class="control-label">Optimismo del profesor
+            <span class="hint">Puntos que sobreestima de media</span></span>
+          <div class="segmented" id="optimism-select"></div>
+        </div>
+        <div class="control">
+          <span class="control-label">Tamaño de las clases
+            <span class="hint">Las pequeñas usan más la nota del profesor</span></span>
+          <div class="segmented" id="classes-select"></div>
+        </div>
+        <div class="control">
+          <span class="control-label">Probabilidad de apelar (padres sin secundaria)
+            <span class="hint">Con padres con secundaria: 80 %. Solo afecta a «D: Apelación desigual»</span></span>
+          <div class="segmented" id="appeal-select"></div>
+        </div>
+        <h2>Qué mirar</h2>
+        <div class="control">
+          <span class="control-label">Métrica</span>
+          <div class="segmented vertical" id="metric-select"></div>
+        </div>
+        <div class="control">
+          <span class="control-label">Comparar por</span>
+          <div class="segmented vertical" id="variable-select"></div>
+        </div>
+      </aside>
+      <div class="card chart-card">
+        <h2 id="explorer-title"></h2>
+        <p class="subtitle" id="explorer-subtitle"></p>
+        <svg id="explorer-svg" viewBox="0 0 900 420" role="img" aria-labelledby="explorer-title"></svg>
+        <div class="legend" id="explorer-legend"></div>
+        <div class="gap-table" id="gap-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. Conclusiones ============ -->
+  <section id="tab-takeaways" class="panel" role="tabpanel" hidden>
+    <div class="takeaways">
+      <article class="card takeaway">
+        <p class="big-number">≈ 3×</p>
+        <h3>El daño se concentra en un colegio</h3>
+        <p>Con el algoritmo de Ofqual, los buenos estudiantes de MS sufren unas tres veces más
+          <em>suspensos injustos</em> que los de GP. Se mantiene en todos los escenarios de Portugués.</p>
+      </article>
+      <article class="card takeaway">
+        <p class="big-number">+0,14 vs +0,16</p>
+        <h3>La media no lo detecta</h3>
+        <p>El sesgo medio por colegio es casi idéntico. Ofqual también midió promedios por grupo y
+          concluyó que no había sesgo. El daño estaba en personas concretas cerca del aprobado.</p>
+      </article>
+      <article class="card takeaway">
+        <p class="big-number">Proxy</p>
+        <h3>El colegio arrastra desigualdades</h3>
+        <p>MS tiene más alumnado rural y de familias con menos estudios. El algoritmo nunca usa esas
+          variables, pero al usar el historial del colegio las perjudica indirectamente.</p>
+      </article>
+      <article class="card takeaway">
+        <p class="big-number">4,0 → 5,1 pp</p>
+        <h3>Apelar no protege a todos igual</h3>
+        <p>Si apelar es más difícil para las familias con menos estudios, la brecha crece.
+          La supervisión humana solo funciona si es accesible para todos.</p>
+      </article>
+      <article class="card takeaway caution">
+        <p class="big-number">Depende</p>
+        <h3>Lo que no podemos afirmar sin matices</h3>
+        <p>Que el algoritmo empeore al profesor depende de que los profesores sean optimistas
+          (Ofqual dice que lo fueron). La brecha por educación de los padres se invierte si los
+          profesores sobreestiman más a los desfavorecidos. En Matemáticas no aparece la brecha entre colegios.</p>
+      </article>
+      <article class="card takeaway verdict">
+        <p class="big-number">No</p>
+        <h3>¿Debería desplegarse?</h3>
+        <p>No en la forma de la política A. Solo sería defendible con revisión humana accesible,
+          métricas de daño individual por grupo y la nota del profesor como suelo.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    Datos: <em>Student Performance</em> (Cortez, UCI, CC BY 4.0). Mecanismo: Ofqual (2020), informe
+    provisional. Simulación con fines académicos: no es una réplica del sistema real.
+    <span id="footer-meta"></span>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

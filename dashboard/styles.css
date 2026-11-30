@@ -1,0 +1,120 @@
+/* Paleta y tipografía. Variables CSS: se definen una vez y se reutilizan. */
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --ink: #1d2433;
+  --ink-soft: #5b6475;
+  --line: #e2e0d8;
+  --accent: #1f4e79;
+  --danger: #c0392b;
+  --warn: #e08e0b;
+  --ok: #2e8b57;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(20, 30, 50, .06), 0 6px 24px rgba(20, 30, 50, .06);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+/* Cabecera */
+.site-header { background: var(--ink); color: #fff; padding: 36px 0 0; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: #9fb3c8; margin: 0 0 8px; }
+h1 { font-size: clamp(28px, 4vw, 42px); margin: 0 0 12px; letter-spacing: -.01em; }
+.lede { max-width: 760px; color: #d5dde8; font-size: 17px; margin: 0 0 24px; }
+.lede strong { color: #fff; }
+
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.tab {
+  border: 0; background: transparent; color: #b9c6d6; font: inherit; font-weight: 600;
+  padding: 12px 18px; border-radius: 10px 10px 0 0; cursor: pointer;
+}
+.tab:hover { color: #fff; }
+.tab.is-active { background: var(--bg); color: var(--ink); }
+
+/* Paneles y tarjetas */
+.panel { padding: 24px 0 8px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+.card h2 { font-size: 18px; margin: 0 0 6px; }
+.subtitle { color: var(--ink-soft); margin: 0 0 8px; font-size: 14px; }
+.note { color: var(--ink-soft); font-size: 13px; margin: 12px 4px 0; }
+
+/* Controles */
+.toolbar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.control { margin-bottom: 16px; }
+.control-label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.hint { display: block; font-weight: 400; color: var(--ink-soft); font-size: 12px; }
+.segmented { display: inline-flex; flex-wrap: wrap; background: #eceae3; border-radius: 10px; padding: 3px; gap: 2px; }
+.segmented.vertical { display: flex; flex-direction: column; }
+.segmented button {
+  border: 0; background: transparent; font: inherit; font-size: 14px; padding: 7px 12px;
+  border-radius: 8px; cursor: pointer; color: var(--ink-soft); text-align: left;
+}
+.segmented button:hover { color: var(--ink); }
+.segmented button.is-active { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+.btn { border: 1px solid var(--line); background: var(--surface); font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.stepper { display: flex; align-items: center; gap: 12px; }
+.step-indicator { display: flex; gap: 6px; }
+.step-dot { width: 10px; height: 10px; border-radius: 50%; background: #cfccc2; }
+.step-dot.is-active { background: var(--accent); }
+
+button:focus-visible { outline: 3px solid #7aa7d6; outline-offset: 2px; }
+
+/* Paso a paso */
+.classroom-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; }
+.step-number { text-transform: uppercase; letter-spacing: .1em; font-size: 12px; color: var(--accent); font-weight: 700; margin: 0 0 6px; }
+.step-card h2 { font-size: 22px; margin-bottom: 10px; }
+.step-card p { color: #384152; }
+.counters { display: grid; gap: 10px; margin-top: 16px; }
+.counter { border-radius: 10px; padding: 10px 12px; background: #f3f1ea; }
+.counter .value { font-size: 26px; font-weight: 700; line-height: 1.1; }
+.counter .label { font-size: 13px; color: var(--ink-soft); }
+.counter.danger .value { color: var(--danger); }
+.counter.warn .value { color: var(--warn); }
+.counter.ok .value { color: var(--ok); }
+
+svg { width: 100%; height: auto; display: block; font-family: inherit; }
+.axis text { font-size: 12px; fill: var(--ink-soft); }
+.axis line, .axis path { stroke: #c9c6bc; }
+.gridline { stroke: #eeece5; }
+.pass-line { stroke: var(--danger); stroke-dasharray: 5 4; stroke-width: 1.5; }
+/* El contorno blanco (paint-order) mantiene el texto legible sobre los puntos. */
+.pass-label { font-size: 12px; fill: var(--danger); font-weight: 600; stroke: #fff; stroke-width: 4px; paint-order: stroke; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-soft); margin-top: 10px; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.swatch.round { border-radius: 50%; }
+
+/* Explorador */
+.explorer-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; }
+.controls-card h2 { margin-top: 4px; margin-bottom: 12px; }
+.controls-card h2:not(:first-child) { margin-top: 20px; }
+.gap-table { margin-top: 14px; overflow-x: auto; }
+.gap-table table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.gap-table th, .gap-table td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+.gap-table th:first-child, .gap-table td:first-child { text-align: left; }
+.gap-table th { color: var(--ink-soft); font-weight: 600; font-size: 13px; }
+.gap-bar { display: inline-block; height: 8px; border-radius: 4px; background: var(--danger); vertical-align: middle; margin-left: 8px; opacity: .75; }
+
+/* Conclusiones */
+.takeaways { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.takeaway h3 { margin: 4px 0 8px; font-size: 18px; }
+.takeaway p { margin: 0; color: #384152; }
+.big-number { font-size: 34px !important; font-weight: 800; color: var(--accent) !important; letter-spacing: -.02em; }
+.takeaway.caution { border-color: #f0d08a; background: #fffaf0; }
+.takeaway.caution .big-number { color: var(--warn) !important; }
+.takeaway.verdict { border-color: #e8b4ad; background: #fff6f5; }
+.takeaway.verdict .big-number { color: var(--danger) !important; }
+
+.site-footer { color: var(--ink-soft); font-size: 13px; padding: 24px 4px 40px; }
+
+@media (max-width: 900px) {
+  .classroom-layout, .explorer-layout { grid-template-columns: 1fr; }
+}

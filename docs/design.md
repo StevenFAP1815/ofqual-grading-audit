@@ -1,0 +1,86 @@
+# Diseño del experimento: 4 políticas de asignación de notas
+
+Este documento define **qué se va a programar y cómo se va a medir** antes de escribir
+el código. Si un resultado no gusta, no se cambia el diseño a escondidas: cualquier
+cambio se registra aquí con su motivo (evita el "ajustar hasta que salga lo que quiero").
+
+## 1. Pregunta de la auditoría
+
+> ¿Un algoritmo que asigna notas según el historial del colegio perjudica de forma
+> desigual a ciertos grupos de estudiantes, y qué medidas reducen ese daño?
+
+## 2. Cómo funcionó Ofqual (2020) y qué simulamos
+
+| Ofqual real | Nuestra simulación |
+|---|---|
+| Sin exámenes por la pandemia | La nota real G3 hace de "lo que el alumno habría sacado en el examen" (**verdad de referencia**) |
+| El profesor propone una nota (*Centre Assessment Grade*, CAG) | **Nota del profesor** = G2 + optimismo del profesor + ruido, redondeada y limitada a 0-20 |
+| El profesor ordena a sus alumnos del mejor al peor (*rank order*) | **Ranking** de cada clase según la nota del profesor |
+| Se usa la distribución de notas del colegio en años anteriores | **Historial del colegio**: una parte de los estudiantes de cada colegio (elegida al azar con semilla fija) hace de "años anteriores"; el resto es la "cohorte 2020" |
+| Grupos pequeños (≤ 5) usan la nota del profesor; de 5 a 15 se mezclan; > 15 algoritmo puro | Clases simuladas de distintos tamaños dentro de cada colegio, aplicando la misma regla |
+
+## 3. Las 4 políticas
+
+| Política | Nombre | Regla |
+|---|---|---|
+| **A** | Ofqual 2020 | Algoritmo estadístico: el ranking del profesor se "encaja" en la distribución histórica del colegio. Excepción por tamaño de clase (≤ 5 nota del profesor; 5-15 mezcla lineal; > 15 algoritmo puro) |
+| **B** | Mezcla 50/50 | Nota final = 0,5 × resultado del algoritmo de A + 0,5 × nota del profesor, para todas las clases |
+| **C** | Solo profesor | Nota final = nota del profesor (lo que hizo el Reino Unido tras retirar el algoritmo) |
+| **D** | Ofqual + apelación | Igual que A, pero si la nota del algoritmo queda **2 o más puntos** por debajo de la del profesor, el estudiante puede apelar y una revisión humana le asigna la nota del profesor |
+
+### Detalle del "encaje" en la distribución histórica (políticas A, B y D)
+
+1. Se ordena a los estudiantes de la clase según la nota del profesor.
+2. Se calcula el percentil de cada uno dentro de su clase (0 = el peor, 1 = el mejor).
+3. Su nota es el **cuantil de ese percentil en las notas históricas de su colegio**.
+
+Consecuencia esperada: nadie puede superar la nota más alta que haya sacado su colegio
+en el pasado, por bueno que sea.
+
+### Apelaciones en la política D (supervisión humana)
+
+- **Escenario D-igual:** todos los estudiantes con derecho a apelar lo hacen.
+- **Escenario D-desigual:** apelan el 80 % de los estudiantes con padres con secundaria
+  o más, y solo el 40 % de los demás. Representa que apelar cuesta tiempo, información
+  y confianza en la institución. Los porcentajes son **supuestos** y se declaran como tales;
+  el análisis de robustez prueba otros valores.
+
+## 4. Métricas
+
+Se calculan para la cohorte completa y **por grupo**: colegio, zona, sexo, educación de
+los padres y tamaño de clase (pequeña ≤ 15 / grande > 15).
+
+| Métrica | Qué mide | Por qué importa |
+|---|---|---|
+| **Error absoluto medio (MAE)** frente a G3 | Precisión general | Un sistema justo pero impreciso tampoco sirve |
+| **Sesgo medio** (nota asignada − G3) | Si un grupo recibe sistemáticamente más o menos de lo que merece | Es la medida de injusticia más directa |
+| **Tasa de rebaja** (nota asignada < nota del profesor) | Lo que vivieron los estudiantes en 2020 | Fue lo que provocó las protestas |
+| **Suspensos injustos** (G3 ≥ 10 pero nota asignada < 10) | El daño más grave | Equivale a un falso negativo: perder un curso o una plaza universitaria |
+| **Aprobados injustos** (G3 < 10 pero nota asignada ≥ 10) | El error contrario | Muestra el coste de la "inflación" de notas |
+| **Brecha entre grupos** | Diferencia de cada métrica entre el grupo más y el menos favorecido | Resume el fairness en un número |
+
+## 5. Reproducibilidad y robustez
+
+- **Semilla aleatoria fija** (`SEED = 2020`) para la división histórico/cohorte, el ruido del
+  profesor y las clases.
+- El experimento se repite con **30 semillas** distintas y se informa la media y el rango,
+  para que las conclusiones no dependan de un sorteo afortunado.
+- **Análisis de sensibilidad:** optimismo del profesor (0, +1, +2 puntos), tamaños de clase,
+  porcentajes de apelación en D-desigual, incluir o no a los estudiantes con G3 = 0 y repetir
+  con la asignatura de Matemáticas.
+
+## 6. Límites declarados
+
+- Es una **simulación del mecanismo** de Ofqual sobre datos de Portugal, no una réplica.
+- La "nota del profesor" es **simulada** a partir de G2; los profesores reales tienen sesgos
+  que aquí no se modelan (por ejemplo, de género o de origen).
+- Solo hay **2 colegios** reales; las clases son simuladas.
+- G3 se trata como verdad de referencia, pero un examen también tiene error de medida.
+- Los resultados muestran **asociaciones dentro de la simulación**; no prueban causalidad
+  en el mundo real.
+
+## Registro de cambios del diseño
+
+| Fecha | Cambio | Motivo |
+|---|---|---|
+| 2026-11-30 | Versión inicial | — |

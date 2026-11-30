@@ -30,10 +30,16 @@ proyecto-etica-ia/
 ├── data/
 │   ├── README.md          # Origen, licencia y hashes de los datos
 │   └── raw/               # Datos originales (no se modifican nunca)
-├── docs/                  # Informe y documentación de la auditoría
+├── docs/
+│   ├── eda.md             # Hallazgos del análisis exploratorio
+│   └── design.md          # Diseño de las 4 políticas y las métricas
+├── reports/figures/       # Gráficos generados por los scripts
+├── scripts/
+│   └── explore_data.py    # Análisis exploratorio
 ├── src/ofqual_audit/      # Código del prototipo
 │   └── data.py            # Carga del dataset
 ├── tests/                 # Tests automáticos (pytest)
+├── .github/workflows/     # Integración continua (tests en cada push)
 ├── pytest.ini             # Configuración de pytest
 ├── requirements.txt       # Dependencias con versiones fijas
 ├── README.md              # Este archivo
@@ -54,6 +60,15 @@ py -3.13 -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -v
 ```
+
+## Análisis exploratorio
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe scripts\explore_data.py
+```
+
+Hallazgos en [`docs/eda.md`](docs/eda.md). Diseño del experimento en [`docs/design.md`](docs/design.md).
 
 ## Fuentes y citación
 

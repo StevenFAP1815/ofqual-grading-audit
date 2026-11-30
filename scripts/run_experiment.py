@@ -22,12 +22,8 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from ofqual_audit.data import PROJECT_ROOT, load_students  # noqa: E402
-from ofqual_audit.metrics import METRIC_NAMES, metrics_by_group  # noqa: E402
-from ofqual_audit.policies import run_policies  # noqa: E402
-from ofqual_audit.simulation import SimulationConfig, build_cohort  # noqa: E402
+from ofqual_audit.experiment import N_SEEDS, run_seeds, summarize  # noqa: E402
 
-BASE_SEED = 2020
-N_SEEDS = 30
 TABLES_DIR = PROJECT_ROOT / "reports" / "tables"
 FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
 
@@ -44,20 +40,6 @@ PLOT_VARIABLES = {
     "parent_education": ("Educación padres", {"high": "Secundaria+", "low": "Sin secundaria"}),
     "class_size_group": ("Tamaño de clase", {"small": "≤ 15", "large": "> 15"}),
 }
-
-
-def run_all_seeds(students: pd.DataFrame) -> pd.DataFrame:
-    tables = []
-    for seed in range(BASE_SEED, BASE_SEED + N_SEEDS):
-        historical, cohort = build_cohort(students, SimulationConfig(seed=seed))
-        grades = run_policies(cohort, historical, seed)
-        tables.append(metrics_by_group(cohort, grades).assign(seed=seed))
-    return pd.concat(tables, ignore_index=True)
-
-
-def summarize(by_seed: pd.DataFrame) -> pd.DataFrame:
-    grouped = by_seed.groupby(["policy", "variable", "group"], sort=False)[["n", *METRIC_NAMES]]
-    return grouped.agg(["mean", "min", "max"]).reset_index()
 
 
 def plot_metric(summary: pd.DataFrame, metric: str, title: str, ylabel: str, filename: str,
@@ -111,7 +93,7 @@ def main() -> None:
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
-    by_seed = run_all_seeds(load_students("portuguese"))
+    by_seed = run_seeds(load_students("portuguese"))
     by_seed.to_csv(TABLES_DIR / "metrics_by_seed.csv", index=False)
 
     summary = summarize(by_seed)

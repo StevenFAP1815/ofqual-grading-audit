@@ -21,6 +21,10 @@ class SimulationConfig:
     seed: int = 2020
     historical_fraction: float = 0.5  # Parte de cada colegio que hace de "años anteriores".
     teacher_optimism: float = 1.0  # Puntos que el profesor sobreestima de media.
+    # Si se indica, sustituye a `teacher_optimism` para estudiantes cuyos padres no tienen
+    # secundaria. Ofqual (2020, Annex Q) cita investigación según la cual los profesores
+    # sobreestiman más a los estudiantes socioeconómicamente desfavorecidos.
+    teacher_optimism_low_parent_education: float | None = None
     teacher_noise_sd: float = 1.0  # Desviación típica del error del profesor.
     class_sizes: tuple[int, ...] = (5, 10, 15, 20, 30)
     exclude_zero_g3: bool = True  # G3 = 0 indica abandono, no una nota real.
@@ -56,9 +60,12 @@ def split_historical(
 
 
 def simulate_teacher_grades(
-    g2: np.ndarray, optimism: float, noise_sd: float, rng: np.random.Generator
+    g2: np.ndarray, optimism, noise_sd: float, rng: np.random.Generator
 ) -> np.ndarray:
-    """Nota propuesta por el profesor = G2 + optimismo + error aleatorio, entre 0 y 20."""
+    """Nota propuesta por el profesor = G2 + optimismo + error aleatorio, entre 0 y 20.
+
+    `optimism` puede ser un número (igual para todos) o un array (uno por estudiante).
+    """
     noise = rng.normal(0.0, noise_sd, size=len(g2))
     return np.clip(round_half_up(g2 + optimism + noise), MIN_GRADE, MAX_GRADE)
 
@@ -103,8 +110,12 @@ def build_cohort(
 
     historical, cohort = split_historical(students, config.historical_fraction, rng)
     cohort = cohort.copy()
+    optimism = np.full(len(cohort), config.teacher_optimism)
+    if config.teacher_optimism_low_parent_education is not None:
+        is_low = (cohort["parent_education"] == "low").to_numpy()
+        optimism[is_low] = config.teacher_optimism_low_parent_education
     cohort["teacher_grade"] = simulate_teacher_grades(
-        cohort["G2"].to_numpy(), config.teacher_optimism, config.teacher_noise_sd, rng
+        cohort["G2"].to_numpy(), optimism, config.teacher_noise_sd, rng
     )
     cohort = assign_classes(cohort, config.class_sizes, rng)
     return historical, cohort

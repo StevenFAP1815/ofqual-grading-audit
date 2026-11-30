@@ -74,12 +74,20 @@ def policy_c_teacher(cohort: pd.DataFrame) -> pd.Series:
     return cohort["teacher_grade"].astype(int).copy()
 
 
-def appeal_probabilities(cohort: pd.DataFrame, scenario: str) -> pd.Series:
-    """Probabilidad de que cada estudiante apele si tiene derecho a hacerlo."""
+def appeal_probabilities(
+    cohort: pd.DataFrame, scenario: str, unequal: dict[str, float] | None = None
+) -> pd.Series:
+    """Probabilidad de que cada estudiante apele si tiene derecho a hacerlo.
+
+    Args:
+        scenario: "equal" (todos apelan) o "unequal" (depende de la educación de los padres).
+        unequal: probabilidades del escenario desigual; por defecto UNEQUAL_APPEAL_PROBABILITY.
+    """
     if scenario == "equal":
         return pd.Series(1.0, index=cohort.index)
     if scenario == "unequal":
-        return cohort["parent_education"].map(UNEQUAL_APPEAL_PROBABILITY).astype(float)
+        mapping = unequal if unequal is not None else UNEQUAL_APPEAL_PROBABILITY
+        return cohort["parent_education"].map(mapping).astype(float)
     raise ValueError(f"Escenario desconocido: {scenario!r}. Opciones: equal, unequal")
 
 
@@ -104,7 +112,12 @@ def policy_d_appeals(
     return grades, appealed
 
 
-def run_policies(cohort: pd.DataFrame, historical: pd.DataFrame, seed: int) -> pd.DataFrame:
+def run_policies(
+    cohort: pd.DataFrame,
+    historical: pd.DataFrame,
+    seed: int,
+    unequal_appeal_probability: dict[str, float] | None = None,
+) -> pd.DataFrame:
     """Aplica todas las políticas y devuelve una columna de notas por política.
 
     Se usan generadores separados para el desempate (A) y las apelaciones (D), así
@@ -118,7 +131,10 @@ def run_policies(cohort: pd.DataFrame, historical: pd.DataFrame, seed: int) -> p
         cohort, grades_a, appeal_probabilities(cohort, "equal"), appeals_rng
     )
     grades_d_unequal, _ = policy_d_appeals(
-        cohort, grades_a, appeal_probabilities(cohort, "unequal"), appeals_rng
+        cohort,
+        grades_a,
+        appeal_probabilities(cohort, "unequal", unequal_appeal_probability),
+        appeals_rng,
     )
     return pd.DataFrame(
         {

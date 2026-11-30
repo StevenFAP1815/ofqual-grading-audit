@@ -54,7 +54,7 @@ Suspensos injustos (estudiantes que aprobaban según G3 y la política suspende)
 |---|---|---|
 | Padres con secundaria o más | 3,0 % | 3,1 % |
 | Padres sin secundaria | 6,9 % | **7,9 %** |
-| Brecha | 3,9 pp | **4,8 pp** |
+| Brecha | 4,0 pp | **4,8 pp** |
 
 Si apelar es más difícil para las familias con menos estudios (supuesto del escenario
 "desigual"), la revisión humana **corrige menos a quien más lo necesita** y la brecha crece.

@@ -4,7 +4,7 @@ Proyecto final del curso de ética de la inteligencia artificial.
 El objetivo es seleccionar un sistema de IA (real o hipotético) y realizar una
 auditoría ética completa que termine con una conclusión sobre si debería desplegarse.
 
-> **Estado:** prototipo en construcción.
+> **Estado:** prototipo, informe e interfaz completos.
 > **Sistema auditado:** algoritmo de asignación de notas tipo Ofqual (Reino Unido, 2020),
 > simulado sobre el dataset público *Student Performance* (UCI, colegios de Portugal).
 > No es una réplica exacta del sistema británico: es una simulación de su mecanismo.
@@ -27,13 +27,15 @@ La auditoría cubre los criterios de la rúbrica de evaluación (100 puntos):
 
 ```
 proyecto-etica-ia/
+├── dashboard/             # Interfaz interactiva (abrir index.html)
 ├── data/
 │   ├── README.md          # Origen, licencia y hashes de los datos
 │   └── raw/               # Datos originales (no se modifican nunca)
 ├── docs/
 │   ├── eda.md             # Hallazgos del análisis exploratorio
 │   ├── design.md          # Diseño de las 4 políticas y las métricas
-│   ├── results.md         # Resultados preliminares
+│   ├── results.md         # Resultados, sensibilidad y comparación con Ofqual
+│   ├── report.md          # Informe final según la rúbrica
 │   └── references.bib     # Referencias (importables en Zotero)
 ├── reports/
 │   ├── figures/           # Gráficos generados por los scripts
@@ -41,7 +43,8 @@ proyecto-etica-ia/
 ├── scripts/
 │   ├── explore_data.py    # Análisis exploratorio
 │   ├── run_experiment.py  # Experimento: 4 políticas x 30 semillas
-│   └── run_sensitivity.py # Análisis de sensibilidad (10 escenarios)
+│   ├── run_sensitivity.py # Análisis de sensibilidad (10 escenarios)
+│   └── export_dashboard_data.py # Datos para la interfaz interactiva
 ├── src/ofqual_audit/      # Código del prototipo
 │   ├── data.py            # Carga del dataset
 │   ├── simulation.py      # Historial, nota del profesor y clases simuladas
@@ -90,6 +93,30 @@ $env:PYTHONPATH = "src"
 
 Resultados, sensibilidad y comparación con el informe oficial de Ofqual en
 [`docs/results.md`](docs/results.md).
+
+## Informe final
+
+[`docs/report.md`](docs/report.md): auditoría completa organizada según las 7 secciones de la rúbrica.
+
+## Interfaz interactiva (para la presentación)
+
+Abre `dashboard/index.html` con doble clic: funciona sin internet y sin instalar nada.
+
+- **Una clase paso a paso:** animación de cómo el algoritmo asigna las notas en una clase de cada colegio.
+- **Explorador de escenarios:** cambia los supuestos (optimismo del profesor, tamaño de clases,
+  acceso a la apelación) y observa cómo cambia el daño por grupo.
+- **Conclusiones:** resumen para cerrar la presentación.
+
+Se puede abrir directamente en un paso concreto, por ejemplo
+`dashboard/index.html#tab=classroom&school=MS&step=4`.
+
+La interfaz no recalcula nada: muestra los datos de `dashboard/data.js`, generados con el código
+probado del proyecto. Para regenerarlos (unos 2 minutos):
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe scripts\export_dashboard_data.py
+```
 
 ## Licencia
 

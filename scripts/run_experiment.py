@@ -94,12 +94,13 @@ def main() -> None:
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 
     by_seed = run_seeds(load_students("portuguese"))
-    by_seed.to_csv(TABLES_DIR / "metrics_by_seed.csv", index=False)
+    # lineterminator="\n": mismo archivo en Windows y Linux (si no, Windows usa "\r\n").
+    by_seed.to_csv(TABLES_DIR / "metrics_by_seed.csv", index=False, lineterminator="\n")
 
     summary = summarize(by_seed)
     flat = summary.copy()
     flat.columns = ["_".join(filter(None, col)) for col in flat.columns]
-    flat.to_csv(TABLES_DIR / "metrics_summary.csv", index=False)
+    flat.to_csv(TABLES_DIR / "metrics_summary.csv", index=False, lineterminator="\n")
 
     print_key_results(summary)
     plot_metric(summary, "bias", "Sesgo medio: nota asignada − nota real",

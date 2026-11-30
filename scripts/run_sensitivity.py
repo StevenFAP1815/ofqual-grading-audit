@@ -137,7 +137,8 @@ def main() -> None:
                      **key_indicators(by_seed)})
 
     table = pd.DataFrame(rows)
-    table.round(2).to_csv(TABLES_DIR / "sensitivity.csv", index=False)
+    # lineterminator="\n": mismo archivo en Windows y Linux (si no, Windows usa "\r\n").
+    table.round(2).to_csv(TABLES_DIR / "sensitivity.csv", index=False, lineterminator="\n")
     plot_sensitivity(table)
     with pd.option_context("display.width", 250, "display.max_columns", None):
         print(table.drop(columns="descripción").round(1).to_string(index=False))

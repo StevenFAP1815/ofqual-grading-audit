@@ -31,8 +31,9 @@ jobs:
           python scripts/explore_data.py
           python scripts/run_experiment.py
           python scripts/run_sensitivity.py
+          python scripts/export_dashboard_data.py
 
       # Los resultados versionados deben coincidir con los que genera el código.
-      # Si alguien cambia el código y no regenera tablas y figuras, este paso falla.
+      # Si alguien cambia el código y no regenera tablas y datos de la interfaz, este paso falla.
       - name: Comprobar que los resultados están actualizados
-        run: git diff --exit-code -- reports/tables
+        run: git diff --exit-code -- reports/tables dashboard/data.js

@@ -100,7 +100,11 @@ Resultados, sensibilidad y comparación con el informe oficial de Ofqual en
 
 ## Informe final
 
-[`docs/report.md`](docs/report.md): auditoría completa organizada según las 7 secciones de la rúbrica.
+[`docs/report.md`](docs/report.md): auditoría completa organizada según las 7 secciones de la rúbrica,
+con **formato APA 7.ª edición** (trabajo de estudiante). El Markdown es la fuente; el generador aplica
+en Word la portada, los niveles de título, las tablas y figuras con su número y título, el doble
+espacio y la sangría francesa de las referencias. Las marcas `==texto==` indican datos por completar
+(se resaltan en amarillo en Word).
 También en Word (`docs/ofqual_audit_report.docx`) y PDF (`docs/ofqual_audit_report.pdf`).
 
 ```powershell

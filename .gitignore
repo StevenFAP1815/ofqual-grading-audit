@@ -1,0 +1,58 @@
+# ---------------------------------------------
+# Entornos virtuales y dependencias locales
+# ---------------------------------------------
+.venv/
+venv/
+env/
+
+# ---------------------------------------------
+# Python: archivos generados automáticamente
+# ---------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---------------------------------------------
+# Jupyter
+# ---------------------------------------------
+.ipynb_checkpoints/
+
+# ---------------------------------------------
+# Secretos y credenciales (NUNCA subirlos)
+# ---------------------------------------------
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# ---------------------------------------------
+# Datos privados o pesados
+# (los datos públicos y pequeños sí pueden versionarse)
+# ---------------------------------------------
+data/private/
+data/raw/large/
+private/
+
+# ---------------------------------------------
+# Configuración local de herramientas
+# ---------------------------------------------
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# ---------------------------------------------
+# Sistema operativo
+# ---------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---------------------------------------------
+# Archivos temporales de Office (al tener abierto un .docx)
+# ---------------------------------------------
+~$*

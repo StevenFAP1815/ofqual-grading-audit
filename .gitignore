@@ -26,6 +26,11 @@ _site/
 presentation/
 
 # ---------------------------------------------
+# Informe en PDF (opcional, se genera en local con Microsoft Word; se entrega el Word)
+# ---------------------------------------------
+docs/ofqual_audit_report.pdf
+
+# ---------------------------------------------
 # Jupyter
 # ---------------------------------------------
 .ipynb_checkpoints/

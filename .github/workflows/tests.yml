@@ -1,0 +1,30 @@
+# Integración continua (CI): GitHub ejecuta los tests en cada push y pull request.
+# Si algo se rompe, aparece una X roja en el commit y un aviso por correo.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements.txt
+
+      - name: Ejecutar tests
+        run: python -m pytest -v
+
+      - name: Comprobar que el análisis exploratorio se ejecuta
+        env:
+          PYTHONPATH: src
+        run: python scripts/explore_data.py

@@ -3,7 +3,7 @@ title: Auditoría Ética de un Sistema de Asignación Automática de Notas: Simu
 author: Steven Cuellar Justiniano
 affiliation: Carrera de Ingeniería en Inteligencia Artificial, Universidad Católica Boliviana "San Pablo"
 course: Aspectos Éticos y Sociales de la Inteligencia Artificial
-instructor: Pedro Campos Poveda
+instructor: Edgar Jaldin
 date: 2 de diciembre de 2026
 ---
 

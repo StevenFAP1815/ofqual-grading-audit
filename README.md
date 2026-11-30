@@ -1,6 +1,7 @@
 # Auditoría ética de un sistema de inteligencia artificial
 
-Proyecto final del curso de ética de la inteligencia artificial.
+Proyecto final de la materia *Aspectos Éticos y Sociales de la Inteligencia Artificial*
+(docente: Edgar Jaldin), Universidad Católica Boliviana "San Pablo".
 El objetivo es seleccionar un sistema de IA (real o hipotético) y realizar una
 auditoría ética completa que termine con una conclusión sobre si debería desplegarse.
 
@@ -161,4 +162,4 @@ Toda afirmación del informe debe apoyarse en una fuente primaria verificable.
 
 Steven Cuellar Justiniano
 
-Para la elaboración de este proyecto se utilizó claude code como asistente técnico en la programación.
+Para la elaboración de este proyecto se utilizó Claude Code como asistente técnico en la programación.

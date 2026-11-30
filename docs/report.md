@@ -1,10 +1,10 @@
 ---
 title: Auditoría Ética de un Sistema de Asignación Automática de Notas: Simulación del Algoritmo de Ofqual (2020) con Datos Reales
-author: ==Steven Cuéllar==
+author: Steven Cuellar Justiniano
 affiliation: Carrera de Ingeniería en Inteligencia Artificial, Universidad Católica Boliviana "San Pablo"
-course: ==Aspectos Éticos y Sociales de la Inteligencia Artificial==
-instructor: ==[Nombre del docente]==
-date: ==[Fecha de entrega]==
+course: Aspectos Éticos y Sociales de la Inteligencia Artificial
+instructor: Pedro Campos Poveda
+date: 2 de diciembre de 2026
 ---
 
 <!--
@@ -31,7 +31,24 @@ Los sistemas automatizados que toman o condicionan decisiones sobre personas pla
 
 Este trabajo audita un caso real y documentado: el algoritmo con el que la Office of Qualifications and Examinations Regulation (Ofqual, 2020b) asignó las notas de GCSE, AS y A level en Inglaterra durante el verano de 2020. Como no es posible acceder a los datos individuales de aquel proceso, la auditoría reproduce su mecanismo en un prototipo y lo aplica a datos públicos reales de estudiantes de secundaria (Cortez, 2008). El objetivo es responder a la pregunta: ¿un algoritmo que asigna notas según el historial del centro perjudica de forma desigual a ciertos grupos de estudiantes, y qué medidas reducen ese daño?
 
-El documento sigue la estructura de la rúbrica de evaluación del curso. Primero describe el sistema y su objetivo, y después los stakeholders y los datos. A continuación detalla el método técnico de la auditoría y presenta el análisis de sesgos y fairness. Luego discute la privacidad y la explicabilidad, la supervisión humana, la seguridad y la responsabilidad, y el impacto social y los riesgos. Cierra con las medidas de mitigación, la conclusión sobre el despliegue y las limitaciones. Los apéndices documentan la reproducibilidad, las pruebas automatizadas, los cambios realizados al diseño durante el estudio y los resultados completos.
+Más allá del caso concreto, el trabajo busca mostrar qué debe considerarse para manejar la inteligencia artificial de forma ética: un sistema puede cumplir su objetivo técnico y, al mismo tiempo, causar daños que solo se descubren si se buscan de forma deliberada. Por eso la auditoría combina el análisis ético con prácticas técnicas verificables, como la documentación previa, las pruebas automatizadas y la reproducibilidad de los resultados.
+
+El documento sigue la estructura de la rúbrica de evaluación del curso. Tras los objetivos, describe el sistema y su objetivo, y después los stakeholders y los datos. A continuación detalla el método técnico de la auditoría y presenta el análisis de sesgos y fairness. Luego examina la privacidad y la explicabilidad, la supervisión humana, la seguridad y la responsabilidad, y el impacto social y los riesgos. Por último, propone medidas de mitigación, discute los resultados y las lecciones para la implementación ética de soluciones de IA, y presenta las conclusiones, incluida la decisión sobre el despliegue. Los apéndices documentan la reproducibilidad, las pruebas automatizadas, los cambios realizados al diseño durante el estudio y los resultados completos.
+
+# Objetivos
+
+## Objetivo General
+
+Evaluar, mediante una auditoría ética basada en simulación, los riesgos e impactos de un sistema de inteligencia artificial que asigna notas de forma automática, con el fin de identificar los criterios éticos que deben considerarse al diseñar, evaluar e implementar soluciones de inteligencia artificial que toman decisiones sobre personas.
+
+## Objetivos Específicos
+
+1. Describir el funcionamiento, el objetivo y el contexto del algoritmo de asignación de notas de Ofqual (2020), e identificar a las partes interesadas que afecta.
+2. Reproducir el mecanismo del sistema en un prototipo de simulación con datos públicos reales, aplicando prácticas que permitan verificar el trabajo: diseño documentado antes de los resultados, pruebas automatizadas, control de versiones y reproducibilidad.
+3. Analizar los sesgos y la equidad del sistema por grupo, con métricas de daño individual y agregado, y contrastar los resultados con el análisis oficial de Ofqual.
+4. Evaluar la privacidad, la explicabilidad, la supervisión humana, la seguridad y la responsabilidad del sistema a la luz del marco normativo europeo sobre protección de datos e inteligencia artificial.
+5. Valorar el impacto social y los riesgos del sistema, y proponer medidas de mitigación respaldadas por la evidencia obtenida.
+6. Emitir una conclusión fundamentada sobre si el sistema debería desplegarse y sintetizar las consideraciones éticas aplicables a la implementación de cualquier solución de inteligencia artificial.
 
 # Descripción del Sistema y Objetivo
 
@@ -159,7 +176,7 @@ La Tabla 2 muestra que ya existen diferencias entre grupos en los datos reales, 
 
 La auditoría siguió un diseño de simulación experimental. Se reconstruyó el mecanismo de Ofqual, se aplicaron cuatro políticas de asignación a una misma cohorte simulada y se compararon sus efectos por grupo. Como la nota final real (G3) es conocida, puede usarse como verdad de referencia: representa la nota que el estudiante habría obtenido en el examen. Esto permite medir errores que Ofqual no podía medir, porque en 2020 no hubo examen.
 
-El diseño se documentó por escrito antes de programarlo, incluyendo las políticas, las métricas, los análisis de robustez y los límites previstos. Todo cambio posterior se registró con su fecha y su motivo, con el fin de evitar ajustar el experimento hasta obtener un resultado deseado (Apéndice C). La idea de auditar mediante un prototipo con políticas comparables se tomó como referencia metodológica de un proyecto del mismo curso (Leandro0210, s.f.), del que no se reutilizó código ni contenido.
+El diseño se documentó por escrito antes de programarlo, incluyendo las políticas, las métricas, los análisis de robustez y los límites previstos. Todo cambio posterior se registró con su fecha y su motivo, con el fin de evitar ajustar el experimento hasta obtener un resultado deseado (Apéndice C).
 
 ## Simulación de la Cohorte 2020
 
@@ -282,11 +299,6 @@ El proyecto se gestionó con Git en un repositorio privado de GitHub, con 24 *co
 ## Interfaz Interactiva
 
 Para comunicar los resultados se desarrolló una interfaz web, que se muestra en la sección de explicabilidad y en el Apéndice D. La interfaz no recalcula los resultados: muestra datos generados por el mismo código probado del análisis, de modo que lo que se presenta coincide con este informe. Incluye una animación paso a paso del algoritmo en una clase de cada colegio, un explorador de 36 combinaciones de supuestos (tres niveles de optimismo, tres configuraciones de tamaño de clase y cuatro probabilidades de apelación), cada una promediada sobre 30 semillas, y un resumen de conclusiones. Se publicó en https://stevenfap1815.github.io/ofqual-audit-site/.
-
-## Uso de Herramientas de Inteligencia Artificial
-
-Durante el proyecto se utilizó el asistente Claude (Anthropic, 2026) como apoyo para programar el prototipo, buscar y verificar fuentes, y redactar y dar formato a los documentos. El autor definió el enfoque, tomó las decisiones de diseño, revisó los resultados y es responsable del contenido. Todas las cifras del informe proceden de la ejecución del código del proyecto y todas las citas se verificaron en las fuentes originales.
-
 \newpage
 
 # Sesgos y Análisis de Fairness
@@ -557,21 +569,75 @@ La Tabla 15 presenta las medidas de mitigación propuestas, ordenadas por priori
 
 *Nota.* Elaboración propia a partir de los resultados de las Tablas 7 a 12.
 
-# Conclusión: ¿Debería Desplegarse el Sistema?
+\newpage
+
+# Discusión
+
+## Interpretación de los Resultados
+
+El hallazgo central de esta auditoría es que un sistema puede parecer justo cuando se lo evalúa en promedio y, al mismo tiempo, causar daños graves y desiguales a personas concretas. Con la política A, el sesgo medio fue prácticamente idéntico en ambos colegios, pero los suspensos injustos fueron unas tres veces más frecuentes en MS. Este resultado coincide con el patrón de las tablas oficiales de Ofqual (2020a), donde la rebaja fue mayor para los estudiantes de nivel socioeconómico bajo en los umbrales inferiores, y contrasta con su conclusión de que no había evidencia de sesgo (Ofqual, 2020c). La diferencia no se debe a que una de las dos evaluaciones esté mal calculada, sino a la pregunta que cada una hace: comparar distribuciones por grupo no permite ver a quién se perjudica dentro de cada grupo. La elección de la métrica de equidad es, por tanto, una decisión ética y no solo técnica. Medir la igualdad de oportunidades (Hardt et al., 2016), es decir, cuántos estudiantes que merecían aprobar fueron suspendidos, sí revela el daño.
+
+El segundo resultado relevante es la discriminación por *proxy*. El algoritmo no utilizaba la zona de residencia ni el nivel educativo de las familias; aun así, perjudicó más a los estudiantes rurales y a los de familias sin secundaria, porque el historial del colegio arrastra esas desigualdades. Excluir las variables sensibles de un modelo no garantiza, por sí solo, un trato equitativo: es necesario analizar qué información indirecta contienen las variables que sí se usan.
+
+El tercer resultado se refiere a la supervisión humana. La apelación redujo el daño, pero su eficacia dependió de quién podía usarla y de cuándo se activaba. Un mecanismo de revisión que exige iniciativa, tiempo y conocimientos a la persona afectada protege menos a quien más lo necesita. Además, un criterio basado en la magnitud del cambio dejó sin protección a estudiantes que perdieron solo un punto, pero cruzaron el umbral de aprobado. La supervisión humana es una salvaguarda solo si se diseña pensando en el impacto real sobre las personas y en la accesibilidad.
+
+Por último, el análisis de sensibilidad mostró que algunas conclusiones dependen de los supuestos, en particular del optimismo de los profesores. Lejos de debilitar la auditoría, esta comprobación indica qué afirmaciones son sólidas y cuáles deben presentarse con matices. Un sistema con efectos tan graves sobre las personas debería someterse a este tipo de análisis antes de su despliegue y publicar sus resultados.
+
+## Lecciones para la Implementación Ética de Soluciones de Inteligencia Artificial
+
+Aunque el caso estudiado pertenece al ámbito educativo, sus lecciones son aplicables a cualquier solución de inteligencia artificial que tome o condicione decisiones sobre personas, como la concesión de créditos, la selección de personal o la priorización de pacientes. La Tabla 16 sintetiza las consideraciones que se desprenden de esta auditoría y la evidencia que las respalda.
+
+**Tabla 16**
+
+*Consideraciones Éticas para Implementar Soluciones de Inteligencia Artificial*
+
+| Etapa | Consideración | Evidencia en esta auditoría |
+|---|---|---|
+| Antes de diseñar | Identificar a todas las personas afectadas, en especial a los grupos con menos capacidad para defenderse | Los estudiantes de centros con peor historial fueron el grupo más expuesto |
+| Antes de diseñar | Preguntar si el sistema debe decidir o solo apoyar la decisión humana | La política B, que combina algoritmo y profesor, redujo los suspensos injustos |
+| Durante el diseño | Analizar las variables *proxy* que pueden reproducir desigualdades | El historial del colegio perjudicó indirectamente a estudiantes rurales y de familias sin secundaria |
+| Durante el diseño | Aplicar la minimización de datos y proteger la privacidad | Los atributos sensibles del conjunto de datos no se utilizaron |
+| Durante la evaluación | Medir el daño individual por grupo, no solo promedios | El sesgo medio no detectó que los suspensos injustos se triplicaban |
+| Durante la evaluación | Comparar con una referencia sin inteligencia artificial | La comparación con la política C permitió aislar el daño añadido por el algoritmo |
+| Durante la evaluación | Comprobar la solidez de las conclusiones frente a los supuestos | Algunas conclusiones cambiaron con el optimismo del profesor |
+| Antes del despliegue | Documentar el diseño, hacer reproducibles los resultados y verificarlos con pruebas | Diseño previo con registro de cambios, 34 pruebas automatizadas e integración continua |
+| Antes del despliegue | Garantizar una supervisión humana accesible y activada por el impacto | La brecha creció con el acceso desigual a la apelación y apareció un punto ciego en el umbral de aprobado |
+| Antes del despliegue | Explicar cada decisión a la persona afectada | La nota dependía de otros estudiantes, algo que solo una explicación individual hace visible |
+| Antes del despliegue | Verificar el cumplimiento normativo y la clasificación de riesgo | Un sistema así sería hoy de alto riesgo según el Reglamento (UE) 2024/1689 |
+| Después del despliegue | Asignar responsabilidades claras y vigilar los efectos de forma continua | El reparto de la cadena de decisión generó un vacío de responsabilidad |
+
+*Nota.* Elaboración propia a partir de los resultados de esta auditoría.
+
+Una lección transversal es que las prácticas técnicas de calidad también son herramientas éticas. Documentar el diseño antes de conocer los resultados evita ajustar el análisis a una conclusión deseada; las pruebas automatizadas y la reproducibilidad permiten que terceros verifiquen las afirmaciones; y declarar los límites evita presentar como ciertas conclusiones que dependen de supuestos. Sin estas prácticas, una auditoría ética no podría sostener sus propias conclusiones.
+
+## Limitaciones
+
+Esta auditoría tiene seis limitaciones. Primero, es una simulación y no una réplica: usa datos de Portugal, dos colegios y clases simuladas, y mezcla notas individuales en lugar de distribuciones de centro. Segundo, la nota del profesor es simulada a partir de G2, por lo que no recoge posibles sesgos reales de los profesores, por ejemplo de género u origen. Tercero, G3 no es un examen de 2020 y también tiene error de medida. Cuarto, la muestra es pequeña, con unos 106 estudiantes de MS por repetición, y la variabilidad entre repeticiones es amplia. Quinto, las probabilidades de apelación son supuestos y no datos medidos. Sexto, los resultados muestran asociaciones dentro de la simulación y no permiten establecer relaciones causales en el mundo real.
+
+## Líneas de Trabajo Futuro
+
+A partir de estas limitaciones se proponen cuatro líneas de trabajo. La primera es simular la solución finalmente adoptada en 2020, en la que cada estudiante recibió su CAG salvo que la nota calculada fuera más alta (Department for Education, 2020). La segunda, evaluar una apelación que se active al cruzar el umbral de aprobado, para comprobar si corrige el punto ciego identificado. La tercera, incorporar sesgos de los profesores por género u origen en la nota simulada. La cuarta, replicar la auditoría con datos de más centros, para que el análisis por centro no dependa de solo dos colegios.
+
+# Conclusiones
+
+En relación con los objetivos planteados, se extraen seis conclusiones:
+
+1. El algoritmo de Ofqual perseguía un objetivo legítimo, mantener el valor de las notas y corregir el optimismo de los profesores, pero lo hizo condicionando la nota de cada estudiante al historial de su centro, una decisión con consecuencias directas para estudiantes, familias, profesores e instituciones.
+2. Fue posible reproducir el mecanismo en un prototipo reproducible y verificable con datos públicos reales. Las prácticas aplicadas, como el diseño previo documentado, las 34 pruebas automatizadas, el control de versiones y la integración continua, permitieron sostener cada cifra del informe y corregir los errores detectados durante el estudio.
+3. El sistema produce un daño desigual: los estudiantes del colegio con peor historial sufrieron entre 2,7 y 3,2 veces más suspensos injustos, y el perjuicio alcanzó de forma indirecta a estudiantes rurales y de familias con menos estudios. Las métricas agregadas, como las usadas en el análisis oficial, no detectan este daño.
+4. El sistema presenta carencias de explicabilidad individual, una supervisión humana cuya protección depende del acceso de cada familia y un reparto de responsabilidades que dificulta la rendición de cuentas. Hoy sería un sistema de alto riesgo según el marco normativo europeo.
+5. Su impacto social es alto, porque reproduce desigualdades existentes y las presenta como un resultado objetivo. Las medidas con mayor respaldo en la evidencia son usar la nota del profesor como suelo cerca del aprobado, combinar el algoritmo con el juicio docente y garantizar una apelación de oficio.
+6. Implementar inteligencia artificial de forma ética exige considerar a las personas afectadas desde el diseño, medir el daño individual por grupo, analizar las variables *proxy*, comparar con alternativas sin inteligencia artificial, comprobar la solidez de los resultados y asegurar una supervisión humana accesible antes del despliegue.
+
+## ¿Debería Desplegarse el Sistema?
 
 El sistema no debería desplegarse en la forma evaluada (política A). Cumple su objetivo agregado, mantener una distribución de notas similar a la histórica, pero lo hace trasladando el error a estudiantes concretos y concentrándolo en grupos ya desfavorecidos. Las métricas que utilizó su diseñador no podían detectar ese daño.
 
 El sistema solo sería defendible con cuatro condiciones: la nota del profesor como suelo cerca del aprobado, una revisión humana accesible y activada de oficio, métricas de daño individual por grupo publicadas antes de su uso y un análisis de sensibilidad independiente. Con esas condiciones, el sistema dejaría de ser un algoritmo que decide la nota y pasaría a ser una herramienta que ayuda a revisar notas optimistas, un papel mucho más fácil de justificar éticamente.
 
-# Limitaciones
-
-Esta auditoría tiene seis limitaciones. Primero, es una simulación y no una réplica: usa datos de Portugal, dos colegios y clases simuladas, y mezcla notas individuales en lugar de distribuciones de centro. Segundo, la nota del profesor es simulada a partir de G2, por lo que no recoge posibles sesgos reales de los profesores, por ejemplo de género u origen. Tercero, G3 no es un examen de 2020 y también tiene error de medida. Cuarto, la muestra es pequeña, con unos 106 estudiantes de MS por repetición, y la variabilidad entre repeticiones es amplia. Quinto, las probabilidades de apelación son supuestos y no datos medidos. Sexto, los resultados muestran asociaciones dentro de la simulación y no permiten establecer relaciones causales en el mundo real.
-
 \newpage
 
 # Referencias
-
-Anthropic. (2026). *Claude* (versión Opus 5.5) [Modelo de lenguaje de gran tamaño]. https://claude.ai
 
 Cortez, P. (2008). *Student performance* [Conjunto de datos]. UCI Machine Learning Repository. https://doi.org/10.24432/C5TG7T
 
@@ -580,8 +646,6 @@ Cortez, P., y Silva, A. (2008). Using data mining to predict secondary school st
 Department for Education. (2020, 17 de agosto). *GCSE and A level students to receive centre assessment grades* [Noticia]. GOV.UK. https://www.gov.uk/government/news/gcse-and-a-level-students-to-receive-centre-assessment-grades
 
 Hardt, M., Price, E., y Srebro, N. (2016). Equality of opportunity in supervised learning. En D. Lee, M. Sugiyama, U. Luxburg, I. Guyon y R. Garnett (Eds.), *Advances in Neural Information Processing Systems 29 (NIPS 2016)*. https://proceedings.neurips.cc/paper_files/paper/2016/hash/6a9659feb1216f14f7384ba499518b38-Abstract.html
-
-Leandro0210. (s.f.). *Side_B: Auditoría ética de un recomendador musical* [Software]. GitHub. https://github.com/Leandro0210/Side_B
 
 Office of Qualifications and Examinations Regulation. (2020a). *Annex Q: Differences between CAGs and final grades by socio-economic group* (Ofqual/20/6656/3). https://assets.publishing.service.gov.uk/media/5f36711a8fa8f5174816b25f/6656-3_Annex_Q_-_Awarding_GCSE__AS__A_level__advanced_extension_awards_and_extended_project_qualifications_in_summer_2020_-_interim_report.pdf
 

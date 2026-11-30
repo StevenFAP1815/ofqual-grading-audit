@@ -140,7 +140,7 @@ year's process of awarding grades has introduced bias."*
 Sus propias tablas muestran, sin embargo, que **en las notas bajas la rebaja fue mayor para
 los estudiantes de SES bajo**:
 
-| Umbral (A level) | SES bajo (CAG − final) | SES alto (CAG − final) |
+| Umbral (A level) | SES bajo (cambio del CAG a la nota final) | SES alto (cambio del CAG a la nota final) |
 |---|---|---|
 | A* | −4,20 pp | −5,86 pp |
 | C o superior | **−10,42 pp** | −8,34 pp |

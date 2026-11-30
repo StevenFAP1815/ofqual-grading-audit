@@ -5,7 +5,7 @@ El objetivo es seleccionar un sistema de IA (real o hipotético) y realizar una
 auditoría ética completa que termine con una conclusión sobre si debería desplegarse.
 
 > **Estado:** prototipo, informe e interfaz completos.
-> **Sistema auditado:** algoritmo de asignación de notas tipo Ofqual (Reino Unido, 2020),
+> **Sistema auditado:** algoritmo de asignación de notas tipo Ofqual (Inglaterra, 2020),
 > simulado sobre el dataset público *Student Performance* (UCI, colegios de Portugal).
 > No es una réplica exacta del sistema británico: es una simulación de su mecanismo.
 
@@ -103,8 +103,8 @@ Resultados, sensibilidad y comparación con el informe oficial de Ofqual en
 [`docs/report.md`](docs/report.md): auditoría completa organizada según las 7 secciones de la rúbrica,
 con **formato APA 7.ª edición** (trabajo de estudiante). El Markdown es la fuente; el generador aplica
 en Word la portada, los niveles de título, las tablas y figuras con su número y título, el doble
-espacio y la sangría francesa de las referencias. Las marcas `==texto==` indican datos por completar
-(se resaltan en amarillo en Word).
+espacio y la sangría francesa de las referencias. Si hace falta marcar un dato pendiente, se escribe
+`==texto==` y aparece resaltado en amarillo en Word (la versión entregada no tiene ninguno).
 También en Word (`docs/ofqual_audit_report.docx`) y PDF (`docs/ofqual_audit_report.pdf`).
 
 ```powershell

@@ -107,7 +107,7 @@ Ofqual utilizó los CAG, los rankings, el historial de notas de cada centro y el
 
 ### Origen, Licencia e Integridad
 
-Se utilizó el conjunto de datos *Student Performance* del UCI Machine Learning Repository (Cortez, 2008), introducido por Cortez y Silva (2008). Contiene información de estudiantes de secundaria de dos colegios públicos portugueses, Gabriel Pereira (GP) y Mousinho da Silveira (MS), con 33 variables: las notas de los dos primeros periodos (G1 y G2) y la nota final (G3) en una escala de 0 a 20, junto con variables demográficas, familiares y sociales. Se distribuye con licencia CC BY 4.0, que permite su uso citando la fuente.
+Se utilizó el conjunto de datos *Student Performance* del UCI Machine Learning Repository (Cortez, 2008), introducido por Cortez y Silva (2008). Contiene información de estudiantes de secundaria de dos colegios portugueses, Gabriel Pereira (GP) y Mousinho da Silveira (MS), con 33 variables: las notas de los dos primeros periodos (G1 y G2) y la nota final (G3) en una escala de 0 a 20, junto con variables demográficas, familiares y sociales. Se distribuye con licencia CC BY 4.0, que permite su uso citando la fuente.
 
 El archivo comprimido se descargó el 30 de noviembre de 2026 desde el repositorio oficial. Para garantizar la integridad de los datos se calculó la huella criptográfica SHA-256 de cada archivo (Apéndice A, Tabla A2) y se escribieron pruebas automatizadas que verifican el número de filas, el rango de las notas y la existencia de exactamente dos colegios (Apéndice B). Los archivos originales nunca se modifican: toda transformación se realiza mediante código.
 
@@ -294,11 +294,12 @@ El prototipo se programó en Python 3.13.2 con pandas 3.1.1 y NumPy 2.5.5; las f
 
 La corrección del código se verificó con 34 pruebas automatizadas (Apéndice B). Además de ejemplos calculados a mano, las pruebas comprueban propiedades que deben cumplirse siempre, por ejemplo, que la política A nunca asigna una nota superior al máximo histórico del colegio en las clases grandes, o que una apelación nunca baja una nota.
 
-El proyecto se gestionó con Git en un repositorio privado de GitHub, con 24 *commits* descriptivos. Un sistema de integración continua (GitHub Actions) ejecuta en cada cambio las pruebas, el análisis exploratorio, el experimento, el análisis de sensibilidad y la exportación de datos de la interfaz, y comprueba que las tablas de resultados regeneradas coinciden exactamente con las guardadas. Esta comprobación garantizó que los resultados son idénticos en Windows y en Linux; en el proceso se detectó y corrigió una diferencia en los saltos de línea de los archivos CSV.
+El proyecto se gestionó con Git en un repositorio privado de GitHub, con un *commit* descriptivo por cada paso del trabajo y una etiqueta que identifica la versión entregada. Un sistema de integración continua (GitHub Actions) ejecuta en cada cambio las pruebas, el análisis exploratorio, el experimento, el análisis de sensibilidad y la exportación de datos de la interfaz, y comprueba que las tablas de resultados y los datos de la interfaz regenerados coinciden exactamente con los guardados. Esta comprobación garantizó que los resultados son idénticos en Windows y en Linux; en el proceso se detectó y corrigió una diferencia en los saltos de línea de los archivos CSV.
 
 ## Interfaz Interactiva
 
 Para comunicar los resultados se desarrolló una interfaz web, que se muestra en la sección de explicabilidad y en el Apéndice D. La interfaz no recalcula los resultados: muestra datos generados por el mismo código probado del análisis, de modo que lo que se presenta coincide con este informe. Incluye una animación paso a paso del algoritmo en una clase de cada colegio, un explorador de 36 combinaciones de supuestos (tres niveles de optimismo, tres configuraciones de tamaño de clase y cuatro probabilidades de apelación), cada una promediada sobre 30 semillas, y un resumen de conclusiones. Se publicó en https://stevenfap1815.github.io/ofqual-audit-site/.
+
 \newpage
 
 # Sesgos y Análisis de Fairness
@@ -454,7 +455,7 @@ La Tabla 11 evalúa la explicabilidad del sistema de Ofqual desde tres perspecti
 |---|---|---|
 | ¿Se publicó cómo funcionaba? | Sí, en un informe técnico de 319 páginas, publicado el mismo día que los resultados de A level | Transparencia técnica, pero tardía |
 | ¿Podía un estudiante entender su propia nota? | No: dependía del ranking, del historial del centro y de la regla de tamaño | Explicación individual insuficiente |
-| ¿Era auditable antes de usarse? | El modelo se probó con datos de 2019, pero sin revisión pública previa | Rendición de cuentas limitada |
+| ¿Era auditable antes de usarse? | El modelo se probó con datos de 2019, pero sus detalles técnicos se publicaron el mismo día que los resultados | Rendición de cuentas limitada |
 
 *Nota.* Elaboración propia a partir de Ofqual (2020b, 2020c).
 
@@ -683,6 +684,8 @@ El código, los datos, las pruebas y los documentos se organizaron como se indic
 | `scripts/run_sensitivity.py` | Análisis de sensibilidad y Figura 6 |
 | `scripts/export_dashboard_data.py` | Datos de la interfaz interactiva |
 | `scripts/export_report_docx.js` | Conversión de este informe a Word con formato APA |
+| `scripts/export_report_pdf.ps1` | Conversión del informe de Word a PDF |
+| `scripts/build_site.ps1` y `site/` | Montaje y portada del sitio público |
 | `tests/` | 34 pruebas automatizadas |
 | `reports/` | Tablas (CSV) y figuras generadas |
 | `docs/` | Diseño, análisis exploratorio, resultados e informe |
@@ -718,8 +721,10 @@ El código, los datos, las pruebas y los documentos se organizaron como se indic
 | 6. Experimento principal | `.\.venv\Scripts\python.exe scripts\run_experiment.py` |
 | 7. Análisis de sensibilidad | `.\.venv\Scripts\python.exe scripts\run_sensitivity.py` |
 | 8. Datos de la interfaz | `.\.venv\Scripts\python.exe scripts\export_dashboard_data.py` |
+| 9. Informe en Word | `node scripts/export_report_docx.js` |
+| 10. Informe en PDF | `powershell -File scripts/export_report_pdf.ps1` |
 
-*Nota.* El archivo de dependencias también incluye scikit-learn 1.9.1, que se instaló al inicio del proyecto pero no se utiliza en el análisis.
+*Nota.* El archivo de dependencias también incluye scikit-learn 1.9.1, que se instaló al inicio del proyecto pero no se utiliza en el análisis. Los pasos 9 y 10 requieren Node.js con el paquete docx y Microsoft Word, respectivamente.
 
 \newpage
 
@@ -762,10 +767,10 @@ La Tabla C1 recoge los cambios realizados al diseño del experimento y las corre
 | Primera versión de resultados con variación únicamente de la semilla; análisis de sensibilidad pendiente | Implementación por etapas |
 | Implementación del análisis de sensibilidad y adición del escenario de optimismo desigual, no previsto inicialmente | Ofqual (2020a) cita investigación sobre la mayor sobreestimación de estudiantes desfavorecidos |
 | Precisión sobre la regla de clases pequeñas: los umbrales se marcaron como aproximación pendiente de verificar | Distinguir lo verificado de lo supuesto |
-| Corrección histórica: la sustitución de las notas la anunciaron el Gobierno y Ofqual, y no solo Ofqual | Verificación en la fuente oficial (Department for Education, 2020) |
 | Verificación de la regla en el informe técnico completo: umbrales 5 y 15 con transición lineal | Fidelidad al sistema real (Ofqual, 2020b, pp. 101–112) |
 | Corrección de la brecha con apelación igual de 3,9 a 4,0 pp | La primera cifra se obtuvo restando valores ya redondeados |
 | Eliminación de los títulos internos de las figuras | Adecuación al formato APA, en el que el título va en el texto |
+| Corrección histórica: la sustitución de las notas la anunciaron el Gobierno y Ofqual, y no solo Ofqual | Verificación en la fuente oficial (Department for Education, 2020) |
 
 *Nota.* El registro completo, con fechas, se encuentra en `docs/design.md`.
 

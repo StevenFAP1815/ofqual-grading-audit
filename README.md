@@ -44,7 +44,11 @@ proyecto-etica-ia/
 │   ├── explore_data.py    # Análisis exploratorio
 │   ├── run_experiment.py  # Experimento: 4 políticas x 30 semillas
 │   ├── run_sensitivity.py # Análisis de sensibilidad (10 escenarios)
-│   └── export_dashboard_data.py # Datos para la interfaz interactiva
+│   ├── export_dashboard_data.py # Datos para la interfaz interactiva
+│   ├── export_report_docx.js    # Informe Markdown -> Word
+│   ├── export_report_pdf.ps1    # Informe Word -> PDF
+│   └── build_site.ps1           # Monta el sitio público
+├── site/                  # Portada del sitio público
 ├── src/ofqual_audit/      # Código del prototipo
 │   ├── data.py            # Carga del dataset
 │   ├── simulation.py      # Historial, nota del profesor y clases simuladas
@@ -97,6 +101,26 @@ Resultados, sensibilidad y comparación con el informe oficial de Ofqual en
 ## Informe final
 
 [`docs/report.md`](docs/report.md): auditoría completa organizada según las 7 secciones de la rúbrica.
+También en Word (`docs/ofqual_audit_report.docx`) y PDF (`docs/ofqual_audit_report.pdf`).
+
+```powershell
+node scripts/export_report_docx.js          # Markdown -> Word (requiere Node.js y el paquete npm "docx")
+powershell -File scripts/export_report_pdf.ps1   # Word -> PDF (requiere Microsoft Word)
+```
+
+## Sitio público
+
+🔗 **https://stevenfap1815.github.io/ofqual-audit-site/** (portada, interfaz e informe).
+
+Este repositorio es privado y GitHub Pages gratuito solo funciona con repositorios públicos, así
+que el sitio se publica desde un repositorio público aparte
+([ofqual-audit-site](https://github.com/StevenFAP1815/ofqual-audit-site)) que solo contiene los
+archivos publicados. Para actualizarlo:
+
+```powershell
+powershell -File scripts/build_site.ps1      # monta _site/ (portada + dashboard + informe)
+cd _site; git add -A; git commit -m "Actualizar sitio"; git push
+```
 
 ## Interfaz interactiva (para la presentación)
 

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría ética: algoritmo de notas tipo Ofqual</title>
+<link rel="stylesheet" href="dashboard/styles.css">
+<style>
+  .hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; padding: 28px 0; }
+  .hub a.card { text-decoration: none; color: inherit; display: block; transition: transform .15s ease, box-shadow .15s ease; }
+  .hub a.card:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(20,30,50,.08), 0 12px 32px rgba(20,30,50,.1); }
+  .hub h2 { font-size: 22px; margin: 6px 0 8px; }
+  .hub p { color: #384152; margin: 0 0 12px; }
+  .kind { text-transform: uppercase; letter-spacing: .1em; font-size: 12px; font-weight: 700; color: var(--accent); }
+  .go { font-weight: 600; color: var(--accent); }
+  .downloads { display: flex; gap: 14px; flex-wrap: wrap; }
+  .site-header { padding-bottom: 32px; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">Proyecto final · Ética de la inteligencia artificial</p>
+    <h1>¿Puede un algoritmo decidir tu nota?</h1>
+    <p class="lede">
+      Auditoría ética del algoritmo de notas de Ofqual (Inglaterra, 2020), simulado con notas reales
+      de dos colegios de Portugal. <strong>Autor: Steven Cuéllar.</strong>
+    </p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hub">
+    <a class="card" href="dashboard/">
+      <p class="kind">Interactivo</p>
+      <h2>Interfaz de la auditoría</h2>
+      <p>Mira, paso a paso, cómo el algoritmo asigna las notas en una clase y explora cómo cambia
+        el daño por grupo al modificar los supuestos.</p>
+      <span class="go">Abrir la interfaz →</span>
+    </a>
+    <div class="card">
+      <p class="kind">Documento</p>
+      <h2>Informe final</h2>
+      <p>Auditoría completa en 7 secciones: sistema, stakeholders y datos, fairness, privacidad y
+        explicabilidad, supervisión humana, impacto social y conclusión.</p>
+      <div class="downloads">
+        <a class="go" href="informe/ofqual_audit_report.pdf">Leer en PDF →</a>
+        <a class="go" href="informe/ofqual_audit_report.docx" download>Descargar Word ↓</a>
+      </div>
+    </div>
+  </div>
+  <footer class="site-footer">
+    Datos: <em>Student Performance</em> (Cortez, UCI, CC BY 4.0). Mecanismo: Ofqual (2020).
+    Simulación con fines académicos: no es una réplica del sistema real.
+  </footer>
+</main>
+</body>
+</html>

@@ -28,3 +28,8 @@ jobs:
         env:
           PYTHONPATH: src
         run: python scripts/explore_data.py
+
+      - name: Comprobar que el experimento se ejecuta
+        env:
+          PYTHONPATH: src
+        run: python scripts/run_experiment.py

@@ -32,12 +32,20 @@ proyecto-etica-ia/
 │   └── raw/               # Datos originales (no se modifican nunca)
 ├── docs/
 │   ├── eda.md             # Hallazgos del análisis exploratorio
-│   └── design.md          # Diseño de las 4 políticas y las métricas
-├── reports/figures/       # Gráficos generados por los scripts
+│   ├── design.md          # Diseño de las 4 políticas y las métricas
+│   ├── results.md         # Resultados preliminares
+│   └── references.bib     # Referencias (importables en Zotero)
+├── reports/
+│   ├── figures/           # Gráficos generados por los scripts
+│   └── tables/            # Tablas de métricas (CSV)
 ├── scripts/
-│   └── explore_data.py    # Análisis exploratorio
+│   ├── explore_data.py    # Análisis exploratorio
+│   └── run_experiment.py  # Experimento: 4 políticas x 30 semillas
 ├── src/ofqual_audit/      # Código del prototipo
-│   └── data.py            # Carga del dataset
+│   ├── data.py            # Carga del dataset
+│   ├── simulation.py      # Historial, nota del profesor y clases simuladas
+│   ├── policies.py        # Políticas A, B, C y D
+│   └── metrics.py         # Métricas de precisión y fairness
 ├── tests/                 # Tests automáticos (pytest)
 ├── .github/workflows/     # Integración continua (tests en cada push)
 ├── pytest.ini             # Configuración de pytest
@@ -69,6 +77,21 @@ $env:PYTHONPATH = "src"
 ```
 
 Hallazgos en [`docs/eda.md`](docs/eda.md). Diseño del experimento en [`docs/design.md`](docs/design.md).
+
+## Experimento
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe scripts\run_experiment.py
+```
+
+Resultados en [`docs/results.md`](docs/results.md).
+
+## Licencia
+
+- **Código:** MIT (ver [`LICENSE`](LICENSE)).
+- **Datos:** *Student Performance* de Paulo Cortez (UCI), CC BY 4.0,
+  [doi:10.24432/C5TG7T](https://doi.org/10.24432/C5TG7T). Ver [`data/README.md`](data/README.md).
 
 ## Fuentes y citación
 

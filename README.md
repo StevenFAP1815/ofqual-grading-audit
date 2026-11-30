@@ -159,4 +159,6 @@ Toda afirmación del informe debe apoyarse en una fuente primaria verificable.
 
 ## Autor
 
-Steven Cuéllar
+Steven Cuellar Justiniano
+
+Para la elaboración de este proyecto se utilizó claude code como asistente técnico en la programación.

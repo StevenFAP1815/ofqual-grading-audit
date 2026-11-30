@@ -25,7 +25,7 @@ New-Item -ItemType File -Force (Join-Path $site ".nojekyll") | Out-Null
 @"
 # Auditoría ética: algoritmo de notas tipo Ofqual
 
-Sitio público del proyecto final de ética de la inteligencia artificial de Steven Cuéllar.
+Sitio público del proyecto final de ética de la inteligencia artificial de Steven Cuellar Justiniano.
 
 - **Portada:** ``index.html``
 - **Interfaz interactiva:** ``dashboard/``

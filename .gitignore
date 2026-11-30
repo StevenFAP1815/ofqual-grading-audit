@@ -21,6 +21,11 @@ htmlcov/
 _site/
 
 # ---------------------------------------------
+# Presentación de la defensa (solo local, no se sube al repositorio)
+# ---------------------------------------------
+presentation/
+
+# ---------------------------------------------
 # Jupyter
 # ---------------------------------------------
 .ipynb_checkpoints/

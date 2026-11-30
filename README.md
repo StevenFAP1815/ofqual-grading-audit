@@ -40,11 +40,13 @@ proyecto-etica-ia/
 │   └── tables/            # Tablas de métricas (CSV)
 ├── scripts/
 │   ├── explore_data.py    # Análisis exploratorio
-│   └── run_experiment.py  # Experimento: 4 políticas x 30 semillas
+│   ├── run_experiment.py  # Experimento: 4 políticas x 30 semillas
+│   └── run_sensitivity.py # Análisis de sensibilidad (10 escenarios)
 ├── src/ofqual_audit/      # Código del prototipo
 │   ├── data.py            # Carga del dataset
 │   ├── simulation.py      # Historial, nota del profesor y clases simuladas
 │   ├── policies.py        # Políticas A, B, C y D
+│   ├── experiment.py      # Repetición con varias semillas
 │   └── metrics.py         # Métricas de precisión y fairness
 ├── tests/                 # Tests automáticos (pytest)
 ├── .github/workflows/     # Integración continua (tests en cada push)
@@ -83,9 +85,11 @@ Hallazgos en [`docs/eda.md`](docs/eda.md). Diseño del experimento en [`docs/des
 ```powershell
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\python.exe scripts\run_experiment.py
+.\.venv\Scripts\python.exe scripts\run_sensitivity.py   # unos 30 segundos
 ```
 
-Resultados en [`docs/results.md`](docs/results.md).
+Resultados, sensibilidad y comparación con el informe oficial de Ofqual en
+[`docs/results.md`](docs/results.md).
 
 ## Licencia
 

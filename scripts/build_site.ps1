@@ -16,8 +16,16 @@ $site = Join-Path $root "_site"
 New-Item -ItemType Directory -Force (Join-Path $site "informe") | Out-Null
 Copy-Item (Join-Path $root "site\index.html") $site -Force
 Copy-Item (Join-Path $root "dashboard") $site -Recurse -Force
-Copy-Item (Join-Path $root "docs\ofqual_audit_report.pdf") (Join-Path $site "informe") -Force
 Copy-Item (Join-Path $root "docs\ofqual_audit_report.docx") (Join-Path $site "informe") -Force
+
+# El informe se publica solo en Word: el PDF depende de exportarlo con Microsoft Word y puede
+# quedar desactualizado. Se borra cualquier PDF de una publicación anterior para no servir
+# una versión vieja del informe.
+$oldPdf = Join-Path $site "informe\ofqual_audit_report.pdf"
+if (Test-Path $oldPdf) {
+    Remove-Item $oldPdf
+    Write-Output "PDF antiguo eliminado del sitio: el informe se publica solo en Word"
+}
 
 # .nojekyll: GitHub Pages sirve los archivos tal cual, sin procesarlos con Jekyll.
 New-Item -ItemType File -Force (Join-Path $site ".nojekyll") | Out-Null
@@ -29,7 +37,7 @@ Sitio público del proyecto final de ética de la inteligencia artificial de Ste
 
 - **Portada:** ``index.html``
 - **Interfaz interactiva:** ``dashboard/``
-- **Informe:** ``informe/`` (PDF y Word)
+- **Informe:** ``informe/`` (Word)
 
 Este repositorio solo contiene los archivos publicados. El código, las pruebas y los datos
 del análisis están en un repositorio privado aparte.

@@ -112,7 +112,6 @@ def plot_sensitivity(table: pd.DataFrame) -> None:
     ax.set_yticks(list(y), table["descripción"])
     ax.invert_yaxis()
     ax.set_xlabel("Suspensos injustos (% de los que aprobaban), media de 30 semillas")
-    ax.set_title("Sensibilidad: suspensos injustos por colegio en cada escenario")
     ax.legend(loc="lower right", fontsize=8)
     ax.grid(axis="x", alpha=0.3)
     fig.tight_layout()

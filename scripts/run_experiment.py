@@ -22,7 +22,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from ofqual_audit.data import PROJECT_ROOT, load_students  # noqa: E402
-from ofqual_audit.experiment import N_SEEDS, run_seeds, summarize  # noqa: E402
+from ofqual_audit.experiment import run_seeds, summarize  # noqa: E402
 
 TABLES_DIR = PROJECT_ROOT / "reports" / "tables"
 FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
@@ -42,8 +42,12 @@ PLOT_VARIABLES = {
 }
 
 
-def plot_metric(summary: pd.DataFrame, metric: str, title: str, ylabel: str, filename: str,
+def plot_metric(summary: pd.DataFrame, metric: str, ylabel: str, filename: str,
                 as_percent: bool = False) -> None:
+    """Barras por grupo y política; las barras de error son el mínimo y máximo entre semillas.
+
+    La figura no lleva título: según APA 7, el número y el título van en el texto, encima.
+    """
     scale = 100 if as_percent else 1
     fig, axes = plt.subplots(1, len(PLOT_VARIABLES), figsize=(16, 4.5), sharey=True)
     width = 0.8 / len(POLICY_LABELS)
@@ -62,7 +66,6 @@ def plot_metric(summary: pd.DataFrame, metric: str, title: str, ylabel: str, fil
         ax.set_title(var_title)
     axes[0].set_ylabel(ylabel)
     axes[-1].legend(fontsize=8, loc="best")
-    fig.suptitle(f"{title} (media de {N_SEEDS} semillas; barras = mínimo-máximo)")
     fig.tight_layout()
     fig.savefig(FIGURES_DIR / filename, dpi=120)
     plt.close(fig)
@@ -103,10 +106,9 @@ def main() -> None:
     flat.to_csv(TABLES_DIR / "metrics_summary.csv", index=False, lineterminator="\n")
 
     print_key_results(summary)
-    plot_metric(summary, "bias", "Sesgo medio: nota asignada − nota real",
-                "Puntos (0-20)", "04_bias_by_group.png")
-    plot_metric(summary, "unfair_fail_rate", "Suspensos injustos (aprobaban y se les suspende)",
-                "% de los que aprobaban", "05_unfair_fail_by_group.png", as_percent=True)
+    plot_metric(summary, "bias", "Sesgo medio (puntos, escala 0-20)", "04_bias_by_group.png")
+    plot_metric(summary, "unfair_fail_rate", "Suspensos injustos (% de los que aprobaban)",
+                "05_unfair_fail_by_group.png", as_percent=True)
     print(f"\nTablas en {TABLES_DIR}\nFiguras en {FIGURES_DIR}")
 
 

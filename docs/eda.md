@@ -63,7 +63,8 @@ a estudiantes rurales y de familias con menos estudios, aunque nunca use esas va
    puede aparecer por zona o por educación de los padres a través del colegio.
 3. **Los 15 estudiantes con G3 = 0 se excluyen** del análisis principal: probablemente
    no hicieron el examen, así que su G3 no es una "nota verdadera". La decisión se
-   documenta y se prueba su efecto en el análisis de robustez.
+   documenta y se prueba su efecto en el análisis de robustez. **Atención:** 14 de los 15
+   son de MS (1 de GP), así que la exclusión afecta casi solo a un colegio.
 4. **Limitación:** con solo 2 colegios, el análisis por colegio tiene poca variedad.
    Lo compensamos con varios grupos y con clases simuladas de distintos tamaños.
 5. **Los atributos sensibles** (alcohol, salud, relaciones sentimentales) **no se usan**

@@ -25,7 +25,7 @@ cambio se registra aquí con su motivo (evita el "ajustar hasta que salga lo que
 |---|---|---|
 | **A** | Ofqual 2020 | Algoritmo estadístico: el ranking del profesor se "encaja" en la distribución histórica del colegio. Excepción por tamaño de clase (≤ 5 nota del profesor; 5-15 mezcla lineal; > 15 algoritmo puro) |
 | **B** | Mezcla 50/50 | Nota final = 0,5 × resultado del algoritmo de A + 0,5 × nota del profesor, para todas las clases |
-| **C** | Solo profesor | Nota final = nota del profesor (lo que hizo el Reino Unido tras retirar el algoritmo) |
+| **C** | Solo profesor | Nota final = nota del profesor. Referencia "sin algoritmo". (Tras retirar el algoritmo, Inglaterra dio a cada estudiante **la más alta** entre la nota del profesor y la del algoritmo: decisión de Ofqual del 17-08-2020) |
 | **D** | Ofqual + apelación | Igual que A, pero si la nota del algoritmo queda **2 o más puntos** por debajo de la del profesor, el estudiante puede apelar y una revisión humana le asigna la nota del profesor |
 
 ### Detalle del "encaje" en la distribución histórica (políticas A, B y D)
@@ -84,3 +84,5 @@ los padres y tamaño de clase (pequeña ≤ 15 / grande > 15).
 | Fecha | Cambio | Motivo |
 |---|---|---|
 | 2026-11-30 | Versión inicial | — |
+| 2026-11-30 | Corregida la descripción de C: la solución real fue el máximo entre nota del profesor y del algoritmo, no solo la del profesor. Las reglas de las 4 políticas no cambian | Precisión histórica tras revisar la documentación oficial de Ofqual |
+| 2026-11-30 | Las sensibilidades de la sección 5 (optimismo, tamaños de clase, apelación, G3 = 0, Matemáticas) quedan **pendientes**; la primera versión solo varía la semilla | Se implementan en un paso posterior |

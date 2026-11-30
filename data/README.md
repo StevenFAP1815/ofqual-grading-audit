@@ -8,6 +8,8 @@
 | Fuente | UCI Machine Learning Repository |
 | URL | https://archive.ics.uci.edu/dataset/320/student+performance |
 | Descarga directa | https://archive.ics.uci.edu/static/public/320/student+performance.zip |
+| DOI | [10.24432/C5TG7T](https://doi.org/10.24432/C5TG7T) |
+| Creador | Paulo Cortez (Universidade do Minho) |
 | Licencia | CC BY 4.0 (uso libre citando a los autores) |
 | Fecha de descarga | 2026-11-30 |
 | Cita original | Cortez, P. y Silva, A. (2008). *Using Data Mining to Predict Secondary School Student Performance*. Proceedings of 5th FUture BUsiness TEChnology Conference (FUBUTEC 2008), pp. 5-12. |

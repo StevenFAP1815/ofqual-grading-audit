@@ -107,8 +107,9 @@ con **formato APA 7.ª edición** (trabajo de estudiante). El Markdown es la fue
 en Word la portada, los niveles de título, las tablas y figuras con su número y título, el doble
 espacio y la sangría francesa de las referencias. Si hace falta marcar un dato pendiente, se escribe
 `==texto==` y aparece resaltado en amarillo en Word (la versión entregada no tiene ninguno).
-La versión entregada es la de Word (`docs/ofqual_audit_report.docx`). El PDF es opcional y no se
-guarda en el repositorio: se puede generar en local con Microsoft Word.
+El informe se entrega en Word (`docs/ofqual_audit_report.docx`) y en PDF
+(`docs/ofqual_audit_report.pdf`). El PDF se exporta desde el Word con Microsoft Word: si cambia el
+Word, hay que volver a exportarlo para que ambos coincidan.
 
 ```powershell
 node scripts/export_report_docx.js          # Markdown -> Word (requiere Node.js y el paquete npm "docx")

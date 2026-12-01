@@ -64,6 +64,8 @@ Los resultados de A level se publicaron el 13 de agosto de 2020. El 17 de agosto
 
 Ofqual perseguía dos objetivos: que las notas de 2020 tuvieran un valor comparable al de otros años y que el proceso fuera justo entre centros, ya que cada centro podía ser más o menos optimista al estimar las notas (Ofqual, 2020c, pp. 1–3). Su análisis inicial mostró que los CAG eran, en general, optimistas: de haberse usado sin ajuste, el porcentaje de notas A\* en A level habría pasado del 7,7 % en 2019 al 13,9 % en 2020, y el de notas B o superiores, del 51,1 % al 65 % (Ofqual, 2020c, p. 2).
 
+El informe técnico detalla la distribución completa por nota. Con el algoritmo, el porcentaje de notas A\* quedó en el 8,9 % y el de notas B o superiores en el 53,8 %, cerca de los valores de 2019 (Ofqual, 2020b, Tabla 9.1, p. 126; Tabla 9.6, p. 134). Ese ajuste agregado tuvo un coste individual: el 39,1 % de los CAG de A level se rebajó (el 35,6 % en una nota, el 3,3 % en dos y el 0,2 % en tres o más), el 58,7 % no cambió y el 2,2 % subió (Ofqual, 2020b, Tabla 9.8, p. 135).
+
 ## El Sistema Auditado: Prototipo de Simulación
 
 La auditoría no evalúa el sistema británico directamente, sino una simulación de su mecanismo aplicada a datos reales de otro país. Se compararon cuatro políticas de asignación de notas, cuya definición formal se presenta en la sección de método:

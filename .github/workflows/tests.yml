@@ -26,6 +26,10 @@ jobs:
       - name: Ejecutar tests
         run: python -m pytest -v
 
+      # Autor, docente, materia y fecha deben coincidir con la portada de docs/report.md.
+      - name: Comprobar los datos de identificación
+        run: python scripts/check_metadata.py
+
       - name: Comprobar que los scripts se ejecutan
         run: |
           python scripts/explore_data.py

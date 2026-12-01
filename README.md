@@ -48,6 +48,7 @@ proyecto-etica-ia/
 │   ├── export_dashboard_data.py # Datos para la interfaz interactiva
 │   ├── export_report_docx.js    # Informe Markdown -> Word
 │   ├── export_report_pdf.ps1    # Informe Word -> PDF
+│   ├── check_metadata.py        # Comprueba autor, docente, materia y fecha en todos los archivos
 │   └── build_site.ps1           # Monta el sitio público
 ├── site/                  # Portada del sitio público
 ├── src/ofqual_audit/      # Código del prototipo
@@ -113,6 +114,16 @@ guarda en el repositorio: se puede generar en local con Microsoft Word.
 node scripts/export_report_docx.js          # Markdown -> Word (requiere Node.js y el paquete npm "docx")
 powershell -File scripts/export_report_pdf.ps1   # Word -> PDF, opcional (requiere Microsoft Word)
 ```
+
+Los datos de la portada (autor, docente, materia, afiliación y fecha) se escriben **solo** en el
+encabezado de `docs/report.md`. Si cambian, hay que regenerar el Word, actualizar a mano el
+README, la portada del sitio y la presentación, y comprobarlo con:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\check_metadata.py
+```
+
+La integración continua ejecuta esta misma comprobación en cada push.
 
 ## Sitio público
 

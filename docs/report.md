@@ -294,7 +294,7 @@ El prototipo se programó en Python 3.13.2 con pandas 3.1.1 y NumPy 2.5.5; las f
 
 La corrección del código se verificó con 34 pruebas automatizadas (Apéndice B). Además de ejemplos calculados a mano, las pruebas comprueban propiedades que deben cumplirse siempre, por ejemplo, que la política A nunca asigna una nota superior al máximo histórico del colegio en las clases grandes, o que una apelación nunca baja una nota.
 
-El proyecto se gestionó con Git en un repositorio privado de GitHub, con un *commit* descriptivo por cada paso del trabajo y una etiqueta que identifica la versión entregada. Un sistema de integración continua (GitHub Actions) ejecuta en cada cambio las pruebas, el análisis exploratorio, el experimento, el análisis de sensibilidad y la exportación de datos de la interfaz, y comprueba que las tablas de resultados y los datos de la interfaz regenerados coinciden exactamente con los guardados. Esta comprobación garantizó que los resultados son idénticos en Windows y en Linux; en el proceso se detectó y corrigió una diferencia en los saltos de línea de los archivos CSV.
+El proyecto se gestionó con Git en un repositorio privado de GitHub, con un *commit* descriptivo por cada paso del trabajo y una etiqueta que identifica la versión entregada. Un sistema de integración continua (GitHub Actions) ejecuta en cada cambio las pruebas, el análisis exploratorio, el experimento, el análisis de sensibilidad y la exportación de datos de la interfaz, y comprueba que las tablas de resultados y los datos de la interfaz regenerados coinciden exactamente con los guardados, y que los datos de identificación del trabajo coinciden en todos los archivos. Esta comprobación garantizó que los resultados son idénticos en Windows y en Linux; en el proceso se detectó y corrigió una diferencia en los saltos de línea de los archivos CSV.
 
 ## Interfaz Interactiva
 
@@ -685,6 +685,7 @@ El código, los datos, las pruebas y los documentos se organizaron como se indic
 | `scripts/export_dashboard_data.py` | Datos de la interfaz interactiva |
 | `scripts/export_report_docx.js` | Conversión de este informe a Word con formato APA |
 | `scripts/export_report_pdf.ps1` | Conversión del informe de Word a PDF |
+| `scripts/check_metadata.py` | Comprobación de que autor, docente, materia y fecha coinciden en todos los archivos |
 | `scripts/build_site.ps1` y `site/` | Montaje y portada del sitio público |
 | `tests/` | 34 pruebas automatizadas |
 | `reports/` | Tablas (CSV) y figuras generadas |
@@ -724,7 +725,7 @@ El código, los datos, las pruebas y los documentos se organizaron como se indic
 | 9. Informe en Word | `node scripts/export_report_docx.js` |
 | 10. Informe en PDF | `powershell -File scripts/export_report_pdf.ps1` |
 
-*Nota.* El archivo de dependencias también incluye scikit-learn 1.9.1, que se instaló al inicio del proyecto pero no se utiliza en el análisis. Los pasos 9 y 10 requieren Node.js con el paquete docx y Microsoft Word, respectivamente.
+*Nota.* Los pasos 9 y 10 requieren Node.js con el paquete docx y Microsoft Word, respectivamente.
 
 \newpage
 

@@ -24,6 +24,15 @@ La auditoría cubre los criterios de la rúbrica de evaluación (100 puntos):
 | Impacto social y riesgos | 15 |
 | Medidas de mitigación y conclusión final | 15 |
 
+## Por dónde empezar
+
+- **Para leer la auditoría:** el informe final en [`docs/report.md`](docs/report.md) (o su versión
+  en Word, `docs/ofqual_audit_report.docx`).
+- **Para verla funcionar:** abre `dashboard/index.html` con doble clic, o entra al
+  [sitio público](https://stevenfap1815.github.io/ofqual-audit-site/).
+- **Para reproducir los resultados:** sigue en orden las secciones [Instalación](#instalación-windows-powershell),
+  [Ejecutar los tests](#ejecutar-los-tests) y [Experimento](#experimento).
+
 ## Estructura del repositorio
 
 ```

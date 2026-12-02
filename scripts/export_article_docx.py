@@ -1,4 +1,4 @@
-"""Convierte docs/article.md en "docs/Ética de la inteligencia artificial.docx" sobre la plantilla de la revista.
+"""Convierte docs/article.md en docs/ofqual_article.docx sobre la plantilla de la revista.
 
 Por qué Python y no el paquete npm "docx" (que usa el informe): "docx" solo crea documentos
 nuevos y no puede abrir uno existente. Aquí hace falta partir de la plantilla
@@ -30,7 +30,7 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "docs" / "article.md"
 TEMPLATE = ROOT / "docs" / "template" / "article_template.docx"
-OUTPUT = ROOT / "docs" / "Ética de la inteligencia artificial.docx"
+OUTPUT = ROOT / "docs" / "ofqual_article.docx"
 
 FONT = "Arial"
 BODY = 24  # 12 pt (Word mide la letra en medios puntos)

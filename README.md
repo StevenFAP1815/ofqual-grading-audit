@@ -27,7 +27,7 @@ La auditoría cubre los criterios de la rúbrica de evaluación (100 puntos):
 ## Por dónde empezar
 
 - **Para leer la auditoría:** el artículo científico en [`docs/article.md`](docs/article.md) (o su
-  versión en Word, `docs/Ética de la inteligencia artificial.docx`), o el informe completo en
+  versión en Word, `docs/ofqual_article.docx`), o el informe completo en
   [`docs/report.md`](docs/report.md) (en Word, `docs/ofqual_audit_report.docx`).
 - **Para verla funcionar:** abre `dashboard/index.html` con doble clic, o entra al
   [sitio público](https://stevenfap1815.github.io/ofqual-audit-site/).
@@ -154,7 +154,7 @@ difieren en una décima de las medias del informe).
 $env:PYTHONPATH = "src"
 .\.venv\Scripts\python.exe scripts\export_case_counts.py   # reports/tables/case_counts.csv
 .\.venv\Scripts\python.exe scripts\check_article.py        # reglas de formato y citas
-.\.venv\Scripts\python.exe scripts\export_article_docx.py  # docs/Ética de la inteligencia artificial.docx
+.\.venv\Scripts\python.exe scripts\export_article_docx.py  # docs/ofqual_article.docx
 ```
 
 El Word se genera sobre la plantilla de `docs/template/`, con sus estilos, y solo usa la biblioteca

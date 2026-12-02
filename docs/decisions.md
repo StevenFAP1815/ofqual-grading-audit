@@ -20,6 +20,7 @@ la sección "Registro de cambios del diseño" de [`design.md`](design.md).
 | 006 | [Informe en Markdown convertido a Word con formato APA 7](#006-informe-en-markdown-convertido-a-word-con-formato-apa-7) | Aceptada |
 | 007 | [Interfaz en HTML y JavaScript sin dependencias](#007-interfaz-en-html-y-javascript-sin-dependencias) | Aceptada |
 | 008 | [Repositorio privado y sitio público aparte](#008-repositorio-privado-y-sitio-público-aparte) | Aceptada |
+| 009 | [Artículo de revista generado sobre su plantilla de Word](#009-artículo-de-revista-generado-sobre-su-plantilla-de-word) | Aceptada |
 
 ---
 
@@ -126,3 +127,24 @@ la sección "Registro de cambios del diseño" de [`design.md`](design.md).
   que permita publicar desde repositorios privados.
 - **Consecuencias:** el sitio no se actualiza solo. Después de cambiar el informe o la interfaz
   hay que volver a montarlo y subirlo.
+
+## 009. Artículo de revista generado sobre su plantilla de Word
+
+- **Contexto:** la entrega final es un artículo científico con un formato de revista concreto:
+  plantilla de Word, título trilingüe, resúmenes de 200 palabras, Introducción, Metodología,
+  Resultados y discusión, y Conclusiones, porcentajes con su conteo absoluto, de 10 a 50
+  referencias y declaraciones finales.
+- **Decisión:** escribir una versión nueva y más breve del trabajo en `docs/article.md`, sin
+  modificar el informe completo, y generar el Word con `scripts/export_article_docx.py`, que
+  parte de la plantilla (`docs/template/`) y sustituye su contenido. Los conteos se calculan con
+  `scripts/export_case_counts.py`, y `scripts/check_article.py` comprueba en la integración
+  continua las reglas que se pueden verificar automáticamente.
+- **Alternativas descartadas:**
+  - Reutilizar el generador del informe (paquete npm `docx`): solo crea documentos nuevos y no
+    puede partir de una plantilla, así que se perderían sus estilos.
+  - Recortar `report.md`: se perdería el informe completo, que sigue siendo la referencia.
+  - Copiar el texto a mano en la plantilla: las cifras podrían desincronizarse del código.
+- **Consecuencias:** los porcentajes del artículo se calculan con los casos acumulados en
+  30 repeticiones, por lo que algunos difieren en una décima de las medias del informe (por
+  ejemplo, 11,2 % frente a 11,1 %). La revisión visual final (paginación, saltos de página) se
+  hace abriendo el Word, porque el proyecto no tiene un conversor a PDF automático.

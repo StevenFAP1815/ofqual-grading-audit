@@ -26,8 +26,9 @@ La auditoría cubre los criterios de la rúbrica de evaluación (100 puntos):
 
 ## Por dónde empezar
 
-- **Para leer la auditoría:** el informe final en [`docs/report.md`](docs/report.md) (o su versión
-  en Word, `docs/ofqual_audit_report.docx`).
+- **Para leer la auditoría:** el artículo científico en [`docs/article.md`](docs/article.md) (o su
+  versión en Word, `docs/ofqual_audit_article.docx`), o el informe completo en
+  [`docs/report.md`](docs/report.md) (en Word, `docs/ofqual_audit_report.docx`).
 - **Para verla funcionar:** abre `dashboard/index.html` con doble clic, o entra al
   [sitio público](https://stevenfap1815.github.io/ofqual-audit-site/).
 - **Para reproducir los resultados:** sigue en orden las secciones [Instalación](#instalación-windows-powershell),
@@ -47,6 +48,8 @@ proyecto-etica-ia/
 │   ├── decisions.md       # Registro de decisiones clave (por qué se hizo así)
 │   ├── results.md         # Resultados, sensibilidad y comparación con Ofqual
 │   ├── report.md          # Informe final según la rúbrica
+│   ├── article.md         # Artículo científico (versión de revista del informe)
+│   ├── template/          # Plantilla de Word del artículo
 │   └── references.bib     # Referencias (importables en Zotero)
 ├── reports/
 │   ├── figures/           # Gráficos generados por los scripts
@@ -58,7 +61,10 @@ proyecto-etica-ia/
 │   ├── export_dashboard_data.py # Datos para la interfaz interactiva
 │   ├── export_report_docx.js    # Informe Markdown -> Word
 │   ├── export_report_pdf.ps1    # Informe Word -> PDF
+│   ├── export_case_counts.py    # Conteos absolutos de casos para el artículo
+│   ├── export_article_docx.py   # Artículo Markdown -> Word sobre la plantilla
 │   ├── check_metadata.py        # Comprueba autor, docente, materia y fecha en todos los archivos
+│   ├── check_article.py         # Comprueba las reglas de formato del artículo
 │   └── build_site.ps1           # Monta el sitio público
 ├── site/                  # Portada del sitio público
 ├── src/ofqual_audit/      # Código del prototipo
@@ -134,6 +140,25 @@ README, la portada del sitio y la presentación, y comprobarlo con:
 ```
 
 La integración continua ejecuta esta misma comprobación en cada push.
+
+## Artículo científico
+
+[`docs/article.md`](docs/article.md) es la versión del trabajo en formato de artículo de revista:
+título en español, inglés y portugués, resúmenes de 200 palabras como máximo, Introducción,
+Metodología, Resultados y discusión, Conclusiones, referencias APA 7 y declaraciones finales. Cada
+porcentaje de la simulación va acompañado de su conteo absoluto, calculado con
+`scripts/export_case_counts.py` (casos acumulados en las 30 repeticiones; por eso algunas cifras
+difieren en una décima de las medias del informe).
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe scripts\export_case_counts.py   # reports/tables/case_counts.csv
+.\.venv\Scripts\python.exe scripts\check_article.py        # reglas de formato y citas
+.\.venv\Scripts\python.exe scripts\export_article_docx.py  # docs/ofqual_audit_article.docx
+```
+
+El Word se genera sobre la plantilla de `docs/template/`, con sus estilos, y solo usa la biblioteca
+estándar de Python.
 
 ## Sitio público
 

@@ -30,12 +30,17 @@ jobs:
       - name: Comprobar los datos de identificación
         run: python scripts/check_metadata.py
 
+      # Extensión de título y resúmenes, palabras clave, referencias y citas del artículo.
+      - name: Comprobar el formato del artículo
+        run: python scripts/check_article.py
+
       - name: Comprobar que los scripts se ejecutan
         run: |
           python scripts/explore_data.py
           python scripts/run_experiment.py
           python scripts/run_sensitivity.py
           python scripts/export_dashboard_data.py
+          python scripts/export_case_counts.py
 
       # Los resultados versionados deben coincidir con los que genera el código.
       # Si alguien cambia el código y no regenera tablas y datos de la interfaz, este paso falla.

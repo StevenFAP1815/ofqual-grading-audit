@@ -1,4 +1,4 @@
-"""Convierte docs/article.md en docs/ofqual_audit_article.docx sobre la plantilla de la revista.
+"""Convierte docs/article.md en "docs/Ética de la inteligencia artificial.docx" sobre la plantilla de la revista.
 
 Por qué Python y no el paquete npm "docx" (que usa el informe): "docx" solo crea documentos
 nuevos y no puede abrir uno existente. Aquí hace falta partir de la plantilla
@@ -16,6 +16,7 @@ Uso (desde la raíz del proyecto):
     python scripts/export_article_docx.py
 """
 
+import posixpath
 import re
 import struct
 import zipfile
@@ -26,7 +27,7 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "docs" / "article.md"
 TEMPLATE = ROOT / "docs" / "template" / "article_template.docx"
-OUTPUT = ROOT / "docs" / "ofqual_audit_article.docx"
+OUTPUT = ROOT / "docs" / "Ética de la inteligencia artificial.docx"
 
 FONT = "Arial"
 BODY = 24  # 12 pt (Word mide la letra en medios puntos)
@@ -39,7 +40,9 @@ ORCID_ICON_REL = "rId8"  # ícono de ORCID que trae la plantilla
 FOOTER_REL = "rId24"
 
 # Partes de la plantilla que solo sirven al contenido de ejemplo y se eliminan.
-DROP_PARTS = re.compile(r"^word/(charts/|theme/themeOverride|media/(?!image3\.png))")
+# Se conservan image3.png (ícono de ORCID) e image1.jpeg/image2.png, que usa numbering.xml
+# (viñetas con imagen): si se borran, Word encuentra referencias rotas y no abre el archivo.
+DROP_PARTS = re.compile(r"^word/(charts/|theme/themeOverride|media/(?!image[123]\.))")
 # Relaciones del documento que se conservan: todas menos las del contenido de ejemplo.
 DROP_REL_TYPES = ("/hyperlink", "/image", "/chart")
 
@@ -325,12 +328,7 @@ def front_matter(meta: dict) -> str:
     center = dict(align="center", before=0, after=0, line=276,
                   ind='<w:ind w:left="0" w:right="0"/>', style=None)
     parts = [
-        paragraph(f'<w:r><w:rPr><w:rFonts w:ascii="{FONT}" w:hAnsi="{FONT}" w:cs="{FONT}"/><w:b/>'
-                  f'<w:color w:val="001F5F"/><w:sz w:val="32"/></w:rPr>'
-                  "<w:t>Artículo científico</w:t></w:r>",
-                  align="center", before=0, after=80, line=240, style="Ttulo",
-                  ind='<w:ind w:left="0" w:right="0"/>'),
-        paragraph(inline(meta["title_es"], bold=True, size=28), align="center", before=171,
+        paragraph(inline(meta["title_es"], bold=True, size=28), align="center", before=0,
                   after=0, line=276, ind='<w:ind w:left="143" w:right="156"/>', style=None),
         paragraph(inline(meta["title_en"], italic=True), align="center", before=120, after=0,
                   ind='<w:ind w:left="0" w:right="0"/>', style=None),
@@ -464,6 +462,29 @@ def core_xml(meta: dict) -> str:
             "</cp:coreProperties>")
 
 
+def check_package(path: Path) -> None:
+    """Falla si alguna relación interna apunta a una parte que no está en el ZIP.
+
+    Word se niega a abrir (o pide "reparar") un .docx con referencias rotas, así que es
+    mejor detectarlo al generarlo que al abrirlo.
+    """
+    with zipfile.ZipFile(path) as package:
+        names = set(package.namelist())
+        broken = []
+        for rels in (n for n in names if n.endswith(".rels")):
+            base = posixpath.dirname(posixpath.dirname(rels))  # word/_rels/x.rels -> word
+            for target, mode in re.findall(r'Target="([^"]+)"(?: TargetMode="(\w+)")?',
+                                           package.read(rels).decode("utf-8")):
+                if mode == "External":
+                    continue
+                part = target.lstrip("/") if target.startswith("/") else \
+                    posixpath.normpath(posixpath.join(base, target))
+                if part not in names:
+                    broken.append(f"{rels} -> {target}")
+    if broken:
+        raise SystemExit("Referencias rotas en el .docx:\n  " + "\n  ".join(broken))
+
+
 def main() -> None:
     meta, body = read_front_matter(SOURCE.read_text(encoding="utf-8").replace("\r\n", "\n"))
     content = front_matter(meta) + convert(body)
@@ -507,6 +528,7 @@ def main() -> None:
                 out.writestr(name, data)
             for name, data in PKG.media.items():
                 out.writestr(name, data)
+    check_package(OUTPUT)
     print(f"Artículo exportado a {OUTPUT} ({OUTPUT.stat().st_size // 1024} KB)")
 
 

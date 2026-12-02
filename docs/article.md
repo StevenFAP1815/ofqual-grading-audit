@@ -302,7 +302,7 @@ Reglamento (UE) 2024/1689. (2024). Reglamento del Parlamento Europeo y del Conse
 
 # Sobre el autor
 
-Steven Cuellar Justiniano es estudiante de la licenciatura en Ingeniería en Inteligencia Artificial del Departamento de Informática y Robótica de la Universidad Católica Boliviana "San Pablo". Su formación incluye programación, aprendizaje automático y ética de la inteligencia artificial. Este artículo es su primer trabajo de investigación, centrado en la auditoría ética y reproducible de sistemas algorítmicos que toman decisiones sobre personas.
+Steven Cuellar Justiniano es estudiante de la licenciatura en Ingeniería en Inteligencia Artificial del Departamento de Informática y Robótica de la Universidad Católica Boliviana "San Pablo". Su formación incluye programación, aprendizaje automático, NLP, y ética de la inteligencia artificial. Este artículo es su primer trabajo de investigación, centrado en la auditoría ética y reproducible de sistemas algorítmicos que toman decisiones sobre personas.
 
 # Financiamiento de la investigación
 

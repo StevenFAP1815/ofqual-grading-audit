@@ -44,6 +44,7 @@ proyecto-etica-ia/
 ├── docs/
 │   ├── eda.md             # Hallazgos del análisis exploratorio
 │   ├── design.md          # Diseño de las 4 políticas y las métricas
+│   ├── decisions.md       # Registro de decisiones clave (por qué se hizo así)
 │   ├── results.md         # Resultados, sensibilidad y comparación con Ofqual
 │   ├── report.md          # Informe final según la rúbrica
 │   └── references.bib     # Referencias (importables en Zotero)

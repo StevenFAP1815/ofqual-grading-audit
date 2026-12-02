@@ -189,10 +189,17 @@ def table(lines: list[str]) -> str:
     header, rows = split_row(lines[0]), [split_row(line) for line in lines[2:]]
     columns = len(header)
     visible = lambda s: len(re.sub(r"[*~\\]", "", s))  # noqa: E731
-    weights = [max(8, 0.55 * visible(header[c]), *(visible(r[c]) for r in rows))
-               for c in range(columns)]
+    # La palabra más larga de una columna no debe partirse: fija su ancho mínimo.
+    longest_word = lambda s: max((len(w) for w in re.sub(r"[*~\\]", "", s).split()), default=0)  # noqa: E731
+    weights = [max(8, 0.55 * visible(header[c]), 1.25 * longest_word(header[c]),
+                   *(visible(r[c]) for r in rows)) for c in range(columns)]
     weights = [min(w, 60) for w in weights]
-    widths = [int(CONTENT_WIDTH * w / sum(weights)) for w in weights]
+    # Cada columna recibe primero el ancho de su palabra más larga (unos 125 DXA por carácter
+    # a 10 pt, más los márgenes de la celda); el resto se reparte según el contenido.
+    minimum = [160 + 125 * max(longest_word(header[c]), *(longest_word(r[c]) for r in rows))
+               for c in range(columns)]
+    spare = CONTENT_WIDTH - sum(minimum)
+    widths = [m + int(spare * w / sum(weights)) for m, w in zip(minimum, weights)]
     widths[-1] += CONTENT_WIDTH - sum(widths)
     line_xml = '<w:{side} w:val="single" w:sz="6" w:space="0" w:color="000000"/>'
     numeric = re.compile(r"^[−+\-]?[\d ]+(,\d+)?( %| pp)?( \([\d ]+/[\d ]+\))?$|^[−+]")
@@ -237,7 +244,8 @@ def png_size(data: bytes) -> tuple[int, int]:
 def image(alt: str, relative_path: str) -> str:
     data = (SOURCE.parent / relative_path).resolve().read_bytes()
     width_px, height_px = png_size(data)
-    max_w, max_h = CONTENT_WIDTH * EMU_PER_DXA, int(4.6 * 914400)
+    # Alto máximo de 2,8 pulgadas: así una figura alta cabe en media página sin dejar huecos.
+    max_w, max_h = CONTENT_WIDTH * EMU_PER_DXA, int(2.8 * 914400)
     scale = min(max_w / width_px, max_h / height_px)
     cx, cy = int(width_px * scale), int(height_px * scale)
     rel_id = PKG.add_image(data)
@@ -260,8 +268,15 @@ def image(alt: str, relative_path: str) -> str:
 
 
 def math_run(text: str) -> str:
-    return (f'<m:r><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/>'
-            f'<w:sz w:val="{BODY}"/></w:rPr><m:t xml:space="preserve">{escape(text)}</m:t></m:r>')
+    """Texto de una ecuación. Las variables de una letra van en cursiva (estilo matemático);
+    las palabras como "mín" o "redondeo" y las siglas como "CAG", en letra normal."""
+    out = []
+    for token in re.findall(r"[^\W\d_]{2,}|[^\W\d_]|[^\w]+|\d+", text):
+        plain = len(token) > 1 and token.isalpha()
+        style = '<m:rPr><m:sty m:val="p"/></m:rPr>' if plain else ""
+        out.append(f'<m:r>{style}<w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/>'
+                   f'<w:sz w:val="{BODY}"/></w:rPr><m:t xml:space="preserve">{escape(token)}</m:t></m:r>')
+    return "".join(out)
 
 
 def omml(expression: str) -> str:

@@ -13,11 +13,14 @@ rótulo APA 7, ecuaciones del editor de Word numeradas entre corchetes y referen
 sangría francesa.
 
 Uso (desde la raíz del proyecto):
-    python scripts/export_article_docx.py
+    python scripts/export_article_docx.py            # genera el Word
+    python scripts/export_article_docx.py --check    # solo comprueba el Word que ya existe
+    python scripts/export_article_docx.py --check otro.docx
 """
 
 import posixpath
 import re
+import sys
 import struct
 import zipfile
 from datetime import datetime, timezone
@@ -533,4 +536,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:2] == ["--check"]:
+        # Comprueba sin regenerar: útil tras editar el Word a mano y en la integración continua.
+        for docx in [Path(arg) for arg in sys.argv[2:]] or [OUTPUT]:
+            check_package(docx)
+            print(f"Sin referencias rotas: {docx}")
+    else:
+        main()

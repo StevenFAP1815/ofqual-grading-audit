@@ -26,7 +26,7 @@ la sección "Registro de cambios del diseño" de [`design.md`](design.md).
 
 ## 001. Auditar un caso real (Ofqual 2020) mediante simulación
 
-- **Contexto:** la materia pide auditar un sistema de IA real o hipotético. Un caso real da
+- **Contexto:** el proyecto audita un sistema de IA que toma decisiones sobre personas. Un caso real da
   más fuerza a la auditoría porque sus daños están documentados, pero los datos individuales
   de los estudiantes de 2020 no son públicos.
 - **Decisión:** auditar el algoritmo con el que Ofqual asignó las notas en Inglaterra en 2020,
@@ -130,7 +130,7 @@ la sección "Registro de cambios del diseño" de [`design.md`](design.md).
 
 ## 009. Artículo de revista generado sobre su plantilla de Word
 
-- **Contexto:** la entrega final es un artículo científico con un formato de revista concreto:
+- **Contexto:** el trabajo se publica como artículo científico con un formato de revista concreto:
   plantilla de Word, título trilingüe, resúmenes de 200 palabras, Introducción, Metodología,
   Resultados y discusión, y Conclusiones, porcentajes con su conteo absoluto, de 10 a 50
   referencias y declaraciones finales.

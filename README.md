@@ -12,17 +12,15 @@ auditoría ética completa que termine con una conclusión sobre si debería des
 
 ## Alcance de la auditoría
 
-La auditoría cubre los criterios de la rúbrica de evaluación (100 puntos):
+La auditoría analiza el sistema en siete dimensiones:
 
-| Criterio | Puntos |
-|---|---|
-| Descripción del sistema y objetivo | 10 |
-| Stakeholders y datos utilizados | 10 |
-| Sesgos y análisis de fairness | 15 |
-| Privacidad y explicabilidad | 15 |
-| Supervisión humana, seguridad y responsabilidad | 20 |
-| Impacto social y riesgos | 15 |
-| Medidas de mitigación y conclusión final | 15 |
+1. Descripción del sistema y objetivo.
+2. Stakeholders y datos utilizados.
+3. Sesgos y análisis de *fairness*.
+4. Privacidad y explicabilidad.
+5. Supervisión humana, seguridad y responsabilidad.
+6. Impacto social y riesgos.
+7. Medidas de mitigación y conclusión sobre el despliegue.
 
 ## Por dónde empezar
 
@@ -47,7 +45,7 @@ proyecto-etica-ia/
 │   ├── design.md          # Diseño de las 4 políticas y las métricas
 │   ├── decisions.md       # Registro de decisiones clave (por qué se hizo así)
 │   ├── results.md         # Resultados, sensibilidad y comparación con Ofqual
-│   ├── report.md          # Informe final según la rúbrica
+│   ├── report.md          # Informe completo de la auditoría
 │   ├── article.md         # Artículo científico (versión de revista del informe)
 │   ├── template/          # Plantilla de Word del artículo
 │   └── references.bib     # Referencias (importables en Zotero)
@@ -118,7 +116,7 @@ Resultados, sensibilidad y comparación con el informe oficial de Ofqual en
 
 ## Informe final
 
-[`docs/report.md`](docs/report.md): auditoría completa organizada según las 7 secciones de la rúbrica,
+[`docs/report.md`](docs/report.md): auditoría completa organizada en las siete dimensiones de análisis,
 con **formato APA 7.ª edición** (trabajo de estudiante). El Markdown es la fuente; el generador aplica
 en Word la portada, los niveles de título, las tablas y figuras con su número y título, el doble
 espacio y la sangría francesa de las referencias. Si hace falta marcar un dato pendiente, se escribe

@@ -63,6 +63,7 @@ proyecto-etica-ia/
 │   ├── export_article_docx.py   # Artículo Markdown -> Word sobre la plantilla
 │   ├── check_metadata.py        # Comprueba autor, docente, materia y fecha en todos los archivos
 │   ├── check_article.py         # Comprueba las reglas de formato del artículo
+│   ├── check_wording.py         # Comprueba que los documentos tengan redacción profesional
 │   └── build_site.ps1           # Monta el sitio público
 ├── site/                  # Portada del sitio público
 ├── src/ofqual_audit/      # Código del prototipo

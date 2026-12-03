@@ -34,6 +34,10 @@ jobs:
       - name: Comprobar el formato del artículo
         run: python scripts/check_article.py
 
+      # Los documentos no deben mencionar la evaluación del curso ni fuentes ajenas al trabajo.
+      - name: Comprobar la redacción de los documentos
+        run: python scripts/check_wording.py
+
       # El Word del artículo no debe tener enlaces internos rotos (Word no lo abriría).
       - name: Comprobar que el Word del artículo se puede abrir
         run: python scripts/export_article_docx.py --check
